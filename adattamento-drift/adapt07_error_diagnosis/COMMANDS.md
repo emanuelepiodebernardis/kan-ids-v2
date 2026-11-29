@@ -51,10 +51,11 @@ commit e le versioni locali. La directory di output deve essere nuova.
 ## Lettura della tabella
 
 - Ogni riga riporta un gruppo con almeno un errore dopo il riscaldamento.
-  `group` è l’etichetta originale del dataset e `error` indica FN (attacco
-  mancato) o FP (falso allarme). `group_support` conta gli attacchi del gruppo
-  per FN e i flussi benigni del gruppo per FP. Ogni riga del flusso è contata
-  una volta, anche quando la sua chiave ricorre in più righe.
+  `group` combina la classe binaria e l’etichetta di dettaglio dei log.
+  `error` indica FN (attacco mancato) o FP (falso allarme). `group_support`
+  conta gli attacchi del gruppo per FN e i flussi benigni del gruppo per FP.
+  Ogni riga del flusso è contata una volta, anche quando la sua chiave ricorre
+  in più righe.
 - `fit_arrived` indica almeno un’etichetta FIT per la stessa chiave già
   utilizzabile al momento della predizione. `fit_resident` richiede almeno
   un’osservazione di quella chiave ancora in FIT192 a inizio blocco.

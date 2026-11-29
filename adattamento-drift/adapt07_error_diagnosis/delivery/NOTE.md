@@ -8,15 +8,26 @@ lo stesso ritardo. Un’etichetta FIT richiesta in `k` diventa utilizzabile in
 `k+2`. CONTROL resta fuori dalla memoria. La chiave usa soltanto le feature
 disponibili alla previsione.
 
-Su **48-1** i 864 attacchi mancati sono tutti in due gruppi.
+| Cattura | Gruppo | Errori / flussi della classe | FIT già arrivata | Ancora in FIT192 | Supporto concorde sufficiente | Errori confermati da FIT192 |
+|---|---|---:|---:|---:|---:|---:|
+| 35-1 | C&C-FileDownload | 1 FN / 1 attacco | 0 | 0 | 0 | 0 |
+| 35-1 | DDoS | 87 FN / 1.163.902 attacchi | 11 | 0 | 0 | 0 |
+| 48-1 | Benigno | 2 FP / 1.131 benigni | 0 | 0 | 0 | 0 |
+| 48-1 | Attack | 443 FN / 841 attacchi | 0 | 0 | 0 | 0 |
+| 48-1 | C&C-HeartBeat-Attack | 421 FN / 788 attacchi | 1 | 0 | 0 | 0 |
 
-- `Malicious:Attack` con 443/841 attacchi mancati, 442 chiavi fra gli errori e al massimo 2 errori sulla stessa chiave.
-- `Malicious:C&C-HeartBeat-Attack` con 421/788 attacchi mancati, 347 chiavi fra gli errori e al massimo 5 errori sulla stessa chiave.
+Ogni colonna FIT conta i flussi errati per cui era vera la condizione al
+momento della predizione, per la stessa chiave. FN indica gli attacchi mancati
+e FP i falsi allarmi.
 
-Fra questi attacchi mancati, il numero di casi con almeno un’etichetta FIT
-già arrivata per la stessa chiave è 1. I casi con
-un esempio ancora in FIT192 sono 0 e quelli
-con supporto concorde sufficiente sono 0.
+Su **48-1**, i 864 attacchi mancati sono tutti nei
+gruppi `Attack` e `C&C-HeartBeat-Attack`. Fra gli errori dei due gruppi, il
+CSV conta rispettivamente 442 e
+347 chiavi distinte. La chiave più frequente
+in ciascun gruppo ricorre rispettivamente in
+2 e
+5 errori. La concentrazione nelle due
+categorie di traffico comprende quindi molte chiavi esatte.
 
 Nelle due catture, 942 errori precedono l’arrivo di
 qualsiasi etichetta FIT per la stessa chiave. In altri
