@@ -283,15 +283,28 @@ def render_note(rows):
     def total(items, field):
         return sum(row[field] for row in items)
 
-    missed_48 = [
-        row for row in rows if row["capture"] == "48-1" and row["error"] == "FN"
-    ]
-    groups = "\n".join(
-        f"- `{row['group']}` con {row['errors']}/{row['group_support']} attacchi mancati, "
-        f"{row['distinct_error_keys']} chiavi fra gli errori e "
-        f"al massimo {row['errors_most_frequent_key']} errori sulla stessa chiave."
-        for row in missed_48
-    )
+    type_48 = {
+        row["group"]: row
+        for row in rows
+        if row["capture"] == "48-1" and row["error"] == "FN"
+    }
+    attack = type_48["Malicious:Attack"]
+    heartbeat = type_48["Malicious:C&C-HeartBeat-Attack"]
+    group_lines = []
+    for row in rows:
+        error = row["error"]
+        if error == "FN":
+            denominator = "attacco" if row["group_support"] == 1 else "attacchi"
+        else:
+            denominator = "flusso benigno" if row["group_support"] == 1 else "benigni"
+        group = row["group"].removeprefix("Malicious:") if error == "FN" else "Benigno"
+        support = f"{row['group_support']:,}".replace(",", ".")
+        group_lines.append(
+            f"| {row['capture']} | {group} | {row['errors']} {error} / "
+            f"{support} {denominator} | {row['fit_arrived']} | "
+            f"{row['fit_resident']} | {row['fit_eligible']} | {row['live_confirms']} |"
+        )
+    groups = "\n".join(group_lines)
     return f"""# ADAPT-07 — disponibilità del feedback al momento degli errori
 
 I tre metodi del confronto primario hanno prodotto le stesse decisioni.
@@ -302,14 +315,22 @@ lo stesso ritardo. Un’etichetta FIT richiesta in `k` diventa utilizzabile in
 `k+2`. CONTROL resta fuori dalla memoria. La chiave usa soltanto le feature
 disponibili alla previsione.
 
-Su **48-1** i {total(missed_48, "errors")} attacchi mancati sono tutti in due gruppi.
-
+| Cattura | Gruppo | Errori / flussi della classe | FIT già arrivata | Ancora in FIT192 | Supporto concorde sufficiente | Errori confermati da FIT192 |
+|---|---|---:|---:|---:|---:|---:|
 {groups}
 
-Fra questi attacchi mancati, il numero di casi con almeno un’etichetta FIT
-già arrivata per la stessa chiave è {total(missed_48, "fit_arrived")}. I casi con
-un esempio ancora in FIT192 sono {total(missed_48, "fit_resident")} e quelli
-con supporto concorde sufficiente sono {total(missed_48, "fit_eligible")}.
+Ogni colonna FIT conta i flussi errati per cui era vera la condizione al
+momento della predizione, per la stessa chiave. FN indica gli attacchi mancati
+e FP i falsi allarmi.
+
+Su **48-1**, i {total(type_48.values(), "errors")} attacchi mancati sono tutti nei
+gruppi `Attack` e `C&C-HeartBeat-Attack`. Fra gli errori dei due gruppi, il
+CSV conta rispettivamente {attack["distinct_error_keys"]} e
+{heartbeat["distinct_error_keys"]} chiavi distinte. La chiave più frequente
+in ciascun gruppo ricorre rispettivamente in
+{attack["errors_most_frequent_key"]} e
+{heartbeat["errors_most_frequent_key"]} errori. La concentrazione nelle due
+categorie di traffico comprende quindi molte chiavi esatte.
 
 Nelle due catture, {total(rows, "no_fit_arrived")} errori precedono l’arrivo di
 qualsiasi etichetta FIT per la stessa chiave. In altri
