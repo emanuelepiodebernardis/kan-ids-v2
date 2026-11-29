@@ -1,0 +1,6 @@
+capture,group,error,group_support,errors,no_fit_arrived,arrived_not_resident,resident_insufficient,resident_conflict,live_confirms,live_corrects,fit_arrived,fit_correct_arrived,fit_resident,fit_correct_resident,fit_support_met,fit_eligible,fixed_confirms,fixed_corrects,distinct_error_keys,errors_most_frequent_key,blocks_with_errors
+35-1,Malicious:C&C-FileDownload,FN,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1
+35-1,Malicious:DDoS,FN,1163902,87,76,11,0,0,0,0,11,0,0,0,0,0,0,0,84,2,24
+48-1,Benign:-,FP,1131,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,2,1,2
+48-1,Malicious:Attack,FN,841,443,443,0,0,0,0,0,0,0,0,0,0,0,0,0,442,2,116
+48-1,Malicious:C&C-HeartBeat-Attack,FN,788,421,420,1,0,0,0,0,1,1,0,0,0,0,0,0,347,5,113
