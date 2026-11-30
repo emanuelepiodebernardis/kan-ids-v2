@@ -3,8 +3,9 @@
 Usare un checkout che contiene il [protocollo](PROTOCOL.md) e il codice
 eseguito indicato nel manifest. Eseguire dalla radice del clone. Salvare
 il log Zeek originale 60-1 come `iot23-60-1.log` in una cartella esterna
-a Git. La 9-1 è la riserva prevista dal protocollo. Il preflight consulta
-la riserva soltanto dopo un esito strutturale negativo della primaria.
+a Git. Per riprodurre il [preflight consegnato](delivery/PREFLIGHT.json)
+salvare nella stessa cartella anche `iot23-9-1.log`. Il programma esamina
+la riserva dopo l’esito strutturale negativo della primaria.
 [Log 60-1](https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset/IndividualScenarios/CTU-IoT-Malware-Capture-60-1/bro/conn.log.labeled) ·
 [Log 9-1](https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset/IndividualScenarios/CTU-IoT-Malware-Capture-9-1/bro/conn.log.labeled)
 
@@ -40,7 +41,12 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_TH
 "$adapt_python" "$adapt_script" pilot --root "$adapt_logs" --preflight "$adapt_work/PREFLIGHT.json" --out "$adapt_work/pilot"
 ```
 
-Con l’ambiente del manifest confrontare `RESULTS.csv`, `PAIRS.csv`,
+Il preflight salva il JSON anche in caso di `BLOCKED` e in quel caso esce
+con codice 2. Per i log di questa consegna l’esito atteso è `BLOCKED` per
+entrambe le catture e `selected: null`. I comandi si fermano a quel punto.
+Confrontare gli hash, i supporti e i motivi con il JSON consegnato.
+
+Per un pilot ammesso, con l’ambiente del manifest confrontare `RESULTS.csv`, `PAIRS.csv`,
 `BLOCKS.csv`, `FEEDBACK.csv` e `QUARTILES.json`. Il preflight e il manifest
 di una nuova esecuzione riportano commit e tempi locali. `AB.npz` conserva
 trasformazione, pesi e soglia; un fit rifatto in un ambiente diverso può

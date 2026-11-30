@@ -1,0 +1,254 @@
+{
+  "protocol_commit": "cadd42d3202643dc7c71ee9c46ec84854a41f140",
+  "preflight_commit": "f207e28825cc51ad6736de6872bde6a8794e2d7c",
+  "source_hashes": {
+    "adattamento-drift/adapt08_quartile_memory/run_pilot.py": "caed871f44265be5d33d7853d810f0002e047f48eefbc8f525fef81ff85240ae",
+    "adattamento-drift/adapt08_quartile_memory/PROTOCOL.md": "66776c8233b314d278b7d82de783893b7437a67d577328c67aa3441a02122492",
+    "adattamento-drift/adapt07_independent_captures/run_primary.py": "604129dd33d98c98cb89810f42acb7a9bb79181917241fc83efff09ca6414e23",
+    "adattamento-drift/adapt07_independent_captures/capture_data.py": "343ed8f6698b441a200977f9b254fa119ffe7c8c6a3f204f0e777fadd470b4c9",
+    "adattamento-drift/adapt07_independent_captures/preflight.py": "d65fc5414fc6a1405f761499c7478d385002ebd90949ff26fce62fb2c0056295",
+    "adattamento-drift/adapt07_independent_captures/PREFLIGHT.json": "79d27be30ad12d89979bd3ea7ea8b966fabde95e56f6b4172a68329df62eea1c",
+    "adattamento-drift/adapt07_independent_captures/PREFLIGHT_35_1.json": "bedcf8cba86effc716a7249201a7736863e9e1148abf8d61aa7671a1d2f7b8fa",
+    "adattamento-drift/adapt06_prospective_gate/core.py": "8c52803db7ce258e8539cb68d03f92acb6b99e3983d8e3ff2adf8ae6819b8324",
+    "adattamento-drift/adapt06i_recurring_feedback/pilot.py": "59e7904aa6691ad8762ba51b53f1340508f55dba1c814f69ed62143d761aacf6",
+    "adattamento-drift/adapt05_occurrence/roles.py": "d7b800d90afd866f26269320ac4110f945d802b1d8b922e258f78d9a9973528d",
+    "adattamento-drift/ton_temporal/calibrazione_recente.py": "910630dc0541533097614d77fb3b5837aef384c1a05dcfd3d795e70f009250ea",
+    "adattamento-drift/ton_temporal/replay.py": "6869cd6b11247559ba50d08a1ffda19ebcd0d8d76bb910c1b10bef446ca103d5",
+    "adattamento-drift/ton_temporal/soglia_bilanciata.py": "e2ab184bc7c3355a43bc96563ac1c79b4a4624e7dcc503612aa2597c0eec4155"
+  },
+  "captures": {
+    "60-1": {
+      "file": "iot23-60-1.log",
+      "bytes": 467559811,
+      "sha256": "4e15902f6c39b1fad60605e667761b10c0c9866beb514aa6320b7baf108ea7c0",
+      "schema": [
+        "ts",
+        "uid",
+        "id.orig_h",
+        "id.orig_p",
+        "id.resp_h",
+        "id.resp_p",
+        "proto",
+        "service",
+        "duration",
+        "orig_bytes",
+        "resp_bytes",
+        "conn_state",
+        "local_orig",
+        "local_resp",
+        "missed_bytes",
+        "history",
+        "orig_pkts",
+        "orig_ip_bytes",
+        "resp_pkts",
+        "resp_ip_bytes",
+        "tunnel_parents",
+        "label",
+        "detailed-label"
+      ],
+      "first_flow_start_utc": "2019-09-20T00:40:41.665907+00:00",
+      "last_flow_start_utc": "2019-09-21T00:39:50.773122+00:00",
+      "last_complete_feature_ready_proxy_utc": "2019-09-21T00:40:15.506199+00:00",
+      "unique_uids": 3581028,
+      "rows_raw": {
+        "benign": 2476,
+        "malicious": 3578552
+      },
+      "rows_excluded": {
+        "benign": 1973,
+        "malicious": 3578431
+      },
+      "invalid_by_feature": {
+        "duration": {
+          "benign": 1973,
+          "malicious": 3578431
+        },
+        "orig_bytes": {
+          "benign": 1973,
+          "malicious": 3578431
+        },
+        "resp_bytes": {
+          "benign": 1973,
+          "malicious": 3578431
+        },
+        "missed_bytes": {
+          "benign": 0,
+          "malicious": 0
+        },
+        "orig_pkts": {
+          "benign": 0,
+          "malicious": 0
+        },
+        "orig_ip_bytes": {
+          "benign": 0,
+          "malicious": 0
+        },
+        "resp_pkts": {
+          "benign": 0,
+          "malicious": 0
+        },
+        "resp_ip_bytes": {
+          "benign": 0,
+          "malicious": 0
+        }
+      },
+      "detailed_labels_complete": {
+        "-": 503,
+        "C&C-HeartBeat": 95,
+        "DDoS": 26
+      },
+      "support": {
+        "A": {
+          "rows": 249,
+          "benign": 143,
+          "malicious": 106,
+          "first_ready_proxy_utc": "2019-09-20T00:40:58.783561+00:00",
+          "last_ready_proxy_utc": "2019-09-20T07:23:19.775485+00:00"
+        },
+        "B": {
+          "rows": 125,
+          "benign": 123,
+          "malicious": 2,
+          "first_ready_proxy_utc": "2019-09-20T07:24:17.775472+00:00",
+          "last_ready_proxy_utc": "2019-09-20T13:16:04.777673+00:00"
+        },
+        "D": {
+          "rows": 250,
+          "benign": 237,
+          "malicious": 13,
+          "first_ready_proxy_utc": "2019-09-20T13:18:25.778075+00:00",
+          "last_ready_proxy_utc": "2019-09-21T00:40:15.506199+00:00"
+        },
+        "D_evaluated": {
+          "rows": 0,
+          "benign": 0,
+          "malicious": 0,
+          "first_ready_proxy_utc": null,
+          "last_ready_proxy_utc": null
+        }
+      },
+      "status": "BLOCKED",
+      "reasons": [
+        "D_evaluated lacks at least one class with complete features",
+        "D has 250 complete rows; needs more than 200000"
+      ]
+    },
+    "9-1": {
+      "file": "iot23-9-1.log",
+      "bytes": 993459767,
+      "sha256": "b2749ab394d6a8f96dab5f9aa0e848c9c5b85ad4a6fa3034040d718de56c918b",
+      "schema": [
+        "ts",
+        "uid",
+        "id.orig_h",
+        "id.orig_p",
+        "id.resp_h",
+        "id.resp_p",
+        "proto",
+        "service",
+        "duration",
+        "orig_bytes",
+        "resp_bytes",
+        "conn_state",
+        "local_orig",
+        "local_resp",
+        "missed_bytes",
+        "history",
+        "orig_pkts",
+        "orig_ip_bytes",
+        "resp_pkts",
+        "resp_ip_bytes",
+        "tunnel_parents",
+        "label",
+        "detailed-label"
+      ],
+      "first_flow_start_utc": "2018-07-25T08:53:47.741325+00:00",
+      "last_flow_start_utc": "2018-07-26T08:53:15.007148+00:00",
+      "last_complete_feature_ready_proxy_utc": "2018-07-26T08:52:29.355699+00:00",
+      "unique_uids": 6378293,
+      "rows_raw": {
+        "benign": 22548,
+        "malicious": 6355745
+      },
+      "rows_excluded": {
+        "benign": 6186,
+        "malicious": 6355495
+      },
+      "invalid_by_feature": {
+        "duration": {
+          "benign": 6186,
+          "malicious": 6355495
+        },
+        "orig_bytes": {
+          "benign": 6186,
+          "malicious": 6355495
+        },
+        "resp_bytes": {
+          "benign": 6186,
+          "malicious": 6355495
+        },
+        "missed_bytes": {
+          "benign": 0,
+          "malicious": 0
+        },
+        "orig_pkts": {
+          "benign": 0,
+          "malicious": 0
+        },
+        "orig_ip_bytes": {
+          "benign": 0,
+          "malicious": 0
+        },
+        "resp_pkts": {
+          "benign": 0,
+          "malicious": 0
+        },
+        "resp_ip_bytes": {
+          "benign": 0,
+          "malicious": 0
+        }
+      },
+      "detailed_labels_complete": {
+        "-": 16362,
+        "PartOfAHorizontalPortScan": 250
+      },
+      "support": {
+        "A": {
+          "rows": 6644,
+          "benign": 6524,
+          "malicious": 120,
+          "first_ready_proxy_utc": "2018-07-25T08:53:47.744067+00:00",
+          "last_ready_proxy_utc": "2018-07-25T19:22:25.031159+00:00"
+        },
+        "B": {
+          "rows": 3323,
+          "benign": 3255,
+          "malicious": 68,
+          "first_ready_proxy_utc": "2018-07-25T19:22:25.031408+00:00",
+          "last_ready_proxy_utc": "2018-07-25T23:26:50.334575+00:00"
+        },
+        "D": {
+          "rows": 6645,
+          "benign": 6583,
+          "malicious": 62,
+          "first_ready_proxy_utc": "2018-07-25T23:27:02.030416+00:00",
+          "last_ready_proxy_utc": "2018-07-26T08:52:29.355699+00:00"
+        },
+        "D_evaluated": {
+          "rows": 0,
+          "benign": 0,
+          "malicious": 0,
+          "first_ready_proxy_utc": null,
+          "last_ready_proxy_utc": null
+        }
+      },
+      "status": "BLOCKED",
+      "reasons": [
+        "D_evaluated lacks at least one class with complete features",
+        "D has 6645 complete rows; needs more than 200000"
+      ]
+    }
+  },
+  "selected": null,
+  "status": "BLOCKED"
+}
