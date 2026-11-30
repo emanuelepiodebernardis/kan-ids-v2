@@ -1,0 +1,37 @@
+{
+  "analysis_commit": "acaeb51a653da268ebd12240000e1582b8dc3b29",
+  "primary_delivery_commit": "94336e7d1e74a1f377d8fcf5d72f15d549677bcb",
+  "primary_execution_commit": "c49ed036cba8fc4a2fa92d2eb32a31e5733f88a8",
+  "primary_manifest_sha256": "88428e86a779fd947523bb3d42d9dd2151267fed67a2569325a4f4888aa9accd",
+  "verified_blocks": {
+    "35-1": {
+      "prediction_blocks": 221,
+      "fit_snapshots": 241
+    },
+    "48-1": {
+      "prediction_blocks": 116,
+      "fit_snapshots": 136
+    }
+  },
+  "inputs_sha256": {
+    "35-1": "dde3ac95a8dfe9c3308d92c9eb9ac75612e2ad1a34341f15351f525933f2df3a",
+    "48-1": "9f69946243df93c199876c0783cb4b5fb188e6d2325c593858f2db8fb5fa847f"
+  },
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.7",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "scikit_learn": "1.7.2",
+    "threads": {
+      "OPENBLAS_NUM_THREADS": 1,
+      "OMP_NUM_THREADS": 1,
+      "MKL_NUM_THREADS": 1,
+      "NUMEXPR_NUM_THREADS": 1
+    }
+  },
+  "scientific_files_sha256": {
+    "ERRORS_BY_GROUP.csv": "27ed7a719a088603e1ab0ed9c882a49fa742f0b405f570f7590a97d8319d914e",
+    "NOTE.md": "60f8e1f69b9cee21d8702e1183c56c3fc449dbf91211f777aa0ce6fe01821896"
+  }
+}
