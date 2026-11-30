@@ -75,8 +75,8 @@ def inspect(path):
     size = path.stat().st_size
     with path.open("rb") as stream:
         stream.seek(max(0, size - 4096))
-        tail = stream.read().splitlines()
-    if not tail or not tail[-1].startswith(b"#close"):
+        tail = stream.read().rstrip().splitlines()
+    if not tail or not tail[-1].startswith(b"#close\t"):
         raise ValueError(f"{path.name}: verify transport completeness before admission")
     result = {"file": path.name, "bytes": size, "sha256": source.sha256(path)}
     try:
@@ -116,6 +116,11 @@ def preflight(root, out, commit, sources):
         "protocol_commit": PROTOCOL,
         "preflight_commit": commit,
         "source_hashes": sources,
+        "environment": {
+            "platform": platform.platform(),
+            "python": platform.python_version(),
+            "numpy": np.__version__,
+        },
         "captures": {},
     }
     selected = None
@@ -134,6 +139,28 @@ def preflight(root, out, commit, sources):
     return 0 if selected else 2
 
 
+def validate_support(support):
+    """Enforce the structural admission even when consuming a saved report."""
+    for period in ("A", "B", "D", "D_evaluated"):
+        counts = support[period]
+        if any(
+            type(counts[name]) is not int or counts[name] < 0
+            for name in ("rows", "benign", "malicious")
+        ):
+            raise ValueError(f"invalid class counts in {period}")
+        if counts["benign"] + counts["malicious"] != counts["rows"]:
+            raise ValueError(f"class counts do not sum to rows in {period}")
+        if period != "D" and min(counts["benign"], counts["malicious"]) == 0:
+            raise ValueError(f"missing class support in {period}")
+    full, evaluated = support["D"], support["D_evaluated"]
+    if (
+        full["rows"] <= source.WARMUP_ROWS
+        or evaluated["rows"] != full["rows"] - source.WARMUP_ROWS
+        or any(evaluated[label] > full[label] for label in ("benign", "malicious"))
+    ):
+        raise ValueError("D support does not reconcile with the preregistered warm-up")
+
+
 def checked_input(root, path):
     report = json.loads(path.read_bytes())
     scenario = report["selected"]
@@ -150,6 +177,7 @@ def checked_input(root, path):
     ):
         raise ValueError("preflight does not admit the preregistered capture")
     record = captures[scenario]
+    validate_support(record["support"])
     log = log_path(root, scenario)
     if (
         record["file"] != log.name

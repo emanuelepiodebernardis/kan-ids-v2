@@ -1,5 +1,9 @@
 """Check quartile boundaries, causal memory and the paired pilot gate."""
 
+import csv
+import json
+import sys
+
 import numpy as np
 import pytest
 import run_pilot as pilot
@@ -155,3 +159,75 @@ def test_incomplete_transport_does_not_trigger_the_reserve(tmp_path):
     with pytest.raises(ValueError, match="transport completeness"):
         pilot.preflight(tmp_path, out, "synthetic", {})
     assert not out.exists()
+
+
+@pytest.mark.parametrize("marker", [b"#close", b"#closed\tanything"])
+def test_transport_requires_a_zeek_closing_field(tmp_path, marker):
+    path = pilot.log_path(tmp_path, "60-1")
+    path.write_bytes(b"#fields broken\n" + marker + b"\n")
+    with pytest.raises(ValueError, match="transport completeness"):
+        pilot.inspect(path)
+
+
+@pytest.mark.parametrize("scenario", pilot.CANDIDATES)
+def test_relabelled_blocked_report_cannot_start_fit(tmp_path, monkeypatch, scenario):
+    for name in primary.THREADS:
+        monkeypatch.setenv(name, "1")
+    archived = json.loads((pilot.HERE / "delivery/PREFLIGHT.json").read_bytes())
+    captures = {
+        name: archived["captures"][name]
+        for name in pilot.CANDIDATES[: pilot.CANDIDATES.index(scenario) + 1]
+    }
+    captures[scenario]["status"] = "PASS"
+    archived.update(status="PASS", selected=scenario, captures=captures)
+    modified = tmp_path / "preflight.json"
+    modified.write_text(json.dumps(archived), encoding="utf-8")
+    out = tmp_path / "pilot"
+    with pytest.raises(ValueError, match="missing class support in D_evaluated"):
+        pilot.run(tmp_path, modified, out, "synthetic", {})
+    assert not out.exists()
+
+
+def test_pass_through_real_loader_writes_four_policies_and_hashes(
+    tmp_path, monkeypatch
+):
+    for name in primary.THREADS:
+        monkeypatch.setenv(name, "1")
+    monkeypatch.setattr(primary, "BLOCK_SIZE", 20)
+    monkeypatch.setattr(primary, "WARMUP", 2)
+    monkeypatch.setattr(pilot.source, "WARMUP_ROWS", 40)
+    monkeypatch.setattr(sys.modules[primary.load_capture.__module__], "WARMUP_ROWS", 40)
+    source = pilot.log_path(tmp_path, "60-1")
+    fields = b"\t".join(
+        (b"ts", b"uid", *pilot.source.FEATURES, b"label", b"detailed-label")
+    )
+    with source.open("wb") as stream:
+        stream.write(b"#fields\t" + fields + b"\n")
+        for i in range(150):
+            label = "Malicious" if i % 2 else "Benign"
+            features = ["0.1", *(str(1 + (i + j) % 19) for j in range(7))]
+            row = [str(1_650_000_000 + i), f"flow-{i}", *features, label, "-"]
+            stream.write(("\t".join(row) + "\n").encode("ascii"))
+        stream.write(b"#close\t2022-04-15-05-30-00\n\n")
+
+    report = tmp_path / "PREFLIGHT.json"
+    out = tmp_path / "pilot"
+    assert pilot.preflight(tmp_path, report, "synthetic", {}) == 0
+    assert pilot.run(tmp_path, report, out, "synthetic", {}) == 0
+    with (out / "RESULTS.csv").open(encoding="utf-8", newline="") as stream:
+        results = list(csv.DictReader(stream))
+    assert [row["policy"] for row in results] == list(pilot.ARMS)
+    assert {(int(row["attacks"]), int(row["benign"])) for row in results} == {(10, 10)}
+    manifest = json.loads((out / "MANIFEST.json").read_bytes())
+    assert manifest["evaluated_blocks"] == 1
+    assert manifest["preflight_sha256"] == pilot.source.sha256(report)
+    assert set(manifest["files"]) == {
+        "AB.npz",
+        "BLOCKS.csv",
+        "FEEDBACK.csv",
+        "PAIRS.csv",
+        "QUARTILES.json",
+        "RESULTS.csv",
+    }
+    for name, record in manifest["files"].items():
+        assert record["sha256"] == pilot.source.sha256(out / name)

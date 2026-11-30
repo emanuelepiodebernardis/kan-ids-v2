@@ -1,7 +1,8 @@
 # Riprodurre il pilot ADAPT-08
 
-Usare un checkout che contiene il [protocollo](PROTOCOL.md) e il codice
-eseguito indicato nel manifest. Eseguire dalla radice del clone. Salvare
+Usare un checkout che contiene il [protocollo](PROTOCOL.md) e il commit
+`preflight_commit` indicato nel [rendiconto](delivery/PREFLIGHT.json).
+Eseguire dalla radice del clone. Salvare
 il log Zeek originale 60-1 come `iot23-60-1.log` in una cartella esterna
 a Git. Per riprodurre il [preflight consegnato](delivery/PREFLIGHT.json)
 salvare nella stessa cartella anche `iot23-9-1.log`. Il programma esamina
@@ -23,9 +24,9 @@ $env:NUMEXPR_NUM_THREADS = '1'
 $adaptScript = 'adattamento-drift/adapt08_quartile_memory/run_pilot.py'
 $adaptPreflight = Join-Path $adaptWork 'PREFLIGHT.json'
 & $adaptPython $adaptScript preflight --root $adaptLogs --out $adaptPreflight
-if ($LASTEXITCODE -ne 0) { throw 'Preflight senza PASS' }
-& $adaptPython $adaptScript pilot --root $adaptLogs --preflight $adaptPreflight --out (Join-Path $adaptWork 'pilot')
-if ($LASTEXITCODE -ne 0) { throw 'Pilot fallito' }
+$adaptExit = $LASTEXITCODE
+if ($adaptExit -notin 0, 2) { throw "Errore di esecuzione del preflight ($adaptExit)" }
+Get-Content -Raw $adaptPreflight | ConvertFrom-Json | Select-Object status, selected
 ```
 
 ## Bash
@@ -37,21 +38,34 @@ adapt_logs='/percorso/iot23'
 adapt_work=$(mktemp -d)
 adapt_script='adattamento-drift/adapt08_quartile_memory/run_pilot.py'
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
-"$adapt_python" "$adapt_script" preflight --root "$adapt_logs" --out "$adapt_work/PREFLIGHT.json"
-"$adapt_python" "$adapt_script" pilot --root "$adapt_logs" --preflight "$adapt_work/PREFLIGHT.json" --out "$adapt_work/pilot"
+adapt_status=0
+"$adapt_python" "$adapt_script" preflight --root "$adapt_logs" --out "$adapt_work/PREFLIGHT.json" || adapt_status=$?
+case "$adapt_status" in
+  0|2) cat "$adapt_work/PREFLIGHT.json" ;;
+  *) exit "$adapt_status" ;;
+esac
 ```
 
 Il preflight salva il JSON anche in caso di `BLOCKED` e in quel caso esce
 con codice 2. Per i log di questa consegna l’esito atteso è `BLOCKED` per
-entrambe le catture e `selected: null`. I comandi si fermano a quel punto.
-Confrontare gli hash, i supporti e i motivi con il JSON consegnato.
+entrambe le catture e `selected: null`. Confrontare `protocol_commit`,
+`status`, `selected` e l’intera sezione `captures` con il JSON consegnato.
+Il commit di esecuzione, gli hash del codice e l’ambiente identificano
+la singola rigenerazione.
 
-Per un pilot ammesso, con l’ambiente del manifest confrontare `RESULTS.csv`, `PAIRS.csv`,
-`BLOCKS.csv`, `FEEDBACK.csv` e `QUARTILES.json`. Il preflight e il manifest
-di una nuova esecuzione riportano commit e tempi locali. `AB.npz` conserva
-trasformazione, pesi e soglia; un fit rifatto in un ambiente diverso può
-produrre differenze numeriche. Lo SHA-256 del file consegnato identifica
-lo stato usato in questa esecuzione.
+## Comando del pilot dopo un PASS
+
+La forma del comando è la seguente. Impostare i quattro limiti ai thread
+come sopra e passare un preflight con `status: PASS` e una cattura selezionata.
+
+```text
+python adattamento-drift/adapt08_quartile_memory/run_pilot.py pilot --root <cartella-log> --preflight <PREFLIGHT.json> --out <nuova-cartella>
+```
+
+Per un pilot ammesso, con l’ambiente del manifest confrontare `RESULTS.csv`,
+`PAIRS.csv`, `BLOCKS.csv`, `FEEDBACK.csv` e `QUARTILES.json`. Il manifest
+registra i tempi locali. `AB.npz` conserva trasformazione, pesi e soglia.
+Un fit rifatto in un ambiente diverso può produrre differenze numeriche.
 
 ## Lettura dei CSV
 
