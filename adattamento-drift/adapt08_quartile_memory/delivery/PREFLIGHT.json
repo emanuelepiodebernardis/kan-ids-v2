@@ -1,8 +1,8 @@
 {
   "protocol_commit": "cadd42d3202643dc7c71ee9c46ec84854a41f140",
-  "preflight_commit": "f207e28825cc51ad6736de6872bde6a8794e2d7c",
+  "preflight_commit": "c238d76af5b684337f8dab1b2cb07c7d8b341f47",
   "source_hashes": {
-    "adattamento-drift/adapt08_quartile_memory/run_pilot.py": "caed871f44265be5d33d7853d810f0002e047f48eefbc8f525fef81ff85240ae",
+    "adattamento-drift/adapt08_quartile_memory/run_pilot.py": "337c2e9f5e44890429978a93b015f408b0be8f25f8ca1a80d77e82ef5573bb85",
     "adattamento-drift/adapt08_quartile_memory/PROTOCOL.md": "66776c8233b314d278b7d82de783893b7437a67d577328c67aa3441a02122492",
     "adattamento-drift/adapt07_independent_captures/run_primary.py": "604129dd33d98c98cb89810f42acb7a9bb79181917241fc83efff09ca6414e23",
     "adattamento-drift/adapt07_independent_captures/capture_data.py": "343ed8f6698b441a200977f9b254fa119ffe7c8c6a3f204f0e777fadd470b4c9",
@@ -15,6 +15,11 @@
     "adattamento-drift/ton_temporal/calibrazione_recente.py": "910630dc0541533097614d77fb3b5837aef384c1a05dcfd3d795e70f009250ea",
     "adattamento-drift/ton_temporal/replay.py": "6869cd6b11247559ba50d08a1ffda19ebcd0d8d76bb910c1b10bef446ca103d5",
     "adattamento-drift/ton_temporal/soglia_bilanciata.py": "e2ab184bc7c3355a43bc96563ac1c79b4a4624e7dcc503612aa2597c0eec4155"
+  },
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.7",
+    "numpy": "2.3.5"
   },
   "captures": {
     "60-1": {

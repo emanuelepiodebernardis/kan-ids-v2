@@ -17,16 +17,20 @@ misura invece la popolazione utilizzabile con le otto feature e l’ordine
 temporale richiesti. La selezione della riserva è avvenuta dopo il blocco
 strutturale della 60-1 e prima di qualsiasi confronto fra politiche.
 
-Il confronto fra memoria a fasce fissata e aggiornata resta da misurare.
-Qui il preflight si è concluso prima di stimare quartili, addestrare o
-calibrare il modello ed eseguire predizioni. La diagnosi riguarda quindi
-l’idoneità dei dati e non fornisce un esito sul merito del raggruppamento.
+Il preflight termina con `BLOCKED`, `selected: null` e codice 2, prima
+della stima dei quartili, del fit, della calibrazione e delle predizioni.
+Il confronto fra memoria a fasce fissata e aggiornata resta da misurare
+su una cattura idonea.
 
 Il [rendiconto del preflight](PREFLIGHT.json) riporta gli SHA-256 dei due
-log, la provenienza del codice, i supporti per tratto e gli intervalli UTC.
-Protocollo `cadd42d3202643dc7c71ee9c46ec84854a41f140`. Preflight eseguito
-al commit `f207e28825cc51ad6736de6872bde6a8794e2d7c`.
+log, gli hash del codice, i supporti per tratto, gli intervalli UTC e
+l’ambiente. Il protocollo è al commit `cadd42d3202643dc7c71ee9c46ec84854a41f140`.
+Il preflight iniziale (`f207e28`) e la rigenerazione (`c238d76`) producono
+gli stessi conteggi, impronte dei log e motivi di esclusione.
 
 Una seconda lettura dei log ha confermato gli hash, i campi mancanti,
-i tagli temporali e i supporti per classe. Passano 138 test mirati,
-inclusi gli 11 del nuovo runner.
+i tagli temporali e i supporti per classe. Passano 143 test mirati, inclusi
+i 16 di ADAPT-08. Un test con un log sintetico idoneo percorre l’intero
+runner e verifica la scrittura dei quattro risultati, dei confronti e
+del manifest. Due controprove rifiutano ciascun preflight reale alterato
+a `PASS` senza correggerne i supporti, prima di avviare il fit.
