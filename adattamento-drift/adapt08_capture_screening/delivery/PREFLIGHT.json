@@ -1,0 +1,271 @@
+{
+  "amendment_commit": "cb1d49a8df706bbda4265d8d0ea89120448546ee",
+  "execution_commit": "d15126832e60cf583658e5ff0e7eebe1dc56b8db",
+  "source_hashes": {
+    "adattamento-drift/adapt08_quartile_memory/run_pilot.py": "337c2e9f5e44890429978a93b015f408b0be8f25f8ca1a80d77e82ef5573bb85",
+    "adattamento-drift/adapt08_quartile_memory/PROTOCOL.md": "66776c8233b314d278b7d82de783893b7437a67d577328c67aa3441a02122492",
+    "adattamento-drift/adapt07_independent_captures/run_primary.py": "604129dd33d98c98cb89810f42acb7a9bb79181917241fc83efff09ca6414e23",
+    "adattamento-drift/adapt07_independent_captures/capture_data.py": "343ed8f6698b441a200977f9b254fa119ffe7c8c6a3f204f0e777fadd470b4c9",
+    "adattamento-drift/adapt07_independent_captures/preflight.py": "d65fc5414fc6a1405f761499c7478d385002ebd90949ff26fce62fb2c0056295",
+    "adattamento-drift/adapt07_independent_captures/PREFLIGHT.json": "79d27be30ad12d89979bd3ea7ea8b966fabde95e56f6b4172a68329df62eea1c",
+    "adattamento-drift/adapt07_independent_captures/PREFLIGHT_35_1.json": "bedcf8cba86effc716a7249201a7736863e9e1148abf8d61aa7671a1d2f7b8fa",
+    "adattamento-drift/adapt06_prospective_gate/core.py": "8c52803db7ce258e8539cb68d03f92acb6b99e3983d8e3ff2adf8ae6819b8324",
+    "adattamento-drift/adapt06i_recurring_feedback/pilot.py": "59e7904aa6691ad8762ba51b53f1340508f55dba1c814f69ed62143d761aacf6",
+    "adattamento-drift/adapt05_occurrence/roles.py": "d7b800d90afd866f26269320ac4110f945d802b1d8b922e258f78d9a9973528d",
+    "adattamento-drift/ton_temporal/calibrazione_recente.py": "910630dc0541533097614d77fb3b5837aef384c1a05dcfd3d795e70f009250ea",
+    "adattamento-drift/ton_temporal/replay.py": "6869cd6b11247559ba50d08a1ffda19ebcd0d8d76bb910c1b10bef446ca103d5",
+    "adattamento-drift/ton_temporal/soglia_bilanciata.py": "e2ab184bc7c3355a43bc96563ac1c79b4a4624e7dcc503612aa2597c0eec4155",
+    "adattamento-drift/adapt08_capture_screening/AMENDMENT.md": "fe29c2ba5ad02547c7c2103cf0af5356912823e5d019a1f8ccc51b1a79020cb2",
+    "adattamento-drift/adapt08_capture_screening/screen_captures.py": "90e3bf5bb18a8515644dc89dcfcb51170da38c3ebaa1d72fcecab96c6d2788ed",
+    "adattamento-drift/adapt08_quartile_memory/delivery/PREFLIGHT.json": "031323321a55fd6036f85126384cb1694425a987917d08684a4426214b8a5e86"
+  },
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.7",
+    "numpy": "2.3.5"
+  },
+  "candidate_order": [
+    "7-1",
+    "52-1",
+    "43-1"
+  ],
+  "captures": {
+    "7-1": {
+      "file": "iot23-7-1.log",
+      "bytes": 1581263847,
+      "sha256": "3d603dc7c5a78f59b65aee892c8ccdca6023c8517ce1322eda6ecf2d903bfd73",
+      "schema": [
+        "ts",
+        "uid",
+        "id.orig_h",
+        "id.orig_p",
+        "id.resp_h",
+        "id.resp_p",
+        "proto",
+        "service",
+        "duration",
+        "orig_bytes",
+        "resp_bytes",
+        "conn_state",
+        "local_orig",
+        "local_resp",
+        "missed_bytes",
+        "history",
+        "orig_pkts",
+        "orig_ip_bytes",
+        "resp_pkts",
+        "resp_ip_bytes",
+        "tunnel_parents",
+        "label",
+        "detailed-label"
+      ],
+      "first_flow_start_utc": "2018-07-20T15:31:24.348571+00:00",
+      "last_flow_start_utc": "2018-07-21T15:31:19.130022+00:00",
+      "last_complete_feature_ready_proxy_utc": "2018-07-21T15:31:18.753048+00:00",
+      "unique_uids": 11454714,
+      "rows_raw": {
+        "benign": 75955,
+        "malicious": 11378759
+      },
+      "rows_excluded": {
+        "benign": 73597,
+        "malicious": 11345945
+      },
+      "invalid_by_feature": {
+        "duration": {
+          "benign": 73597,
+          "malicious": 11345945
+        },
+        "orig_bytes": {
+          "benign": 73597,
+          "malicious": 11345945
+        },
+        "resp_bytes": {
+          "benign": 73597,
+          "malicious": 11345945
+        },
+        "missed_bytes": {
+          "benign": 0,
+          "malicious": 0
+        },
+        "orig_pkts": {
+          "benign": 0,
+          "malicious": 0
+        },
+        "orig_ip_bytes": {
+          "benign": 0,
+          "malicious": 0
+        },
+        "resp_pkts": {
+          "benign": 0,
+          "malicious": 0
+        },
+        "resp_ip_bytes": {
+          "benign": 0,
+          "malicious": 0
+        }
+      },
+      "detailed_labels_complete": {
+        "-": 2358,
+        "C&C-HeartBeat": 4579,
+        "DDoS": 15591,
+        "Okiru": 12644
+      },
+      "support": {
+        "A": {
+          "rows": 14068,
+          "benign": 1244,
+          "malicious": 12824,
+          "first_ready_proxy_utc": "2018-07-20T15:31:58.951835+00:00",
+          "last_ready_proxy_utc": "2018-07-20T21:44:40.273311+00:00"
+        },
+        "B": {
+          "rows": 7035,
+          "benign": 1,
+          "malicious": 7034,
+          "first_ready_proxy_utc": "2018-07-20T21:44:40.278059+00:00",
+          "last_ready_proxy_utc": "2018-07-20T21:44:50.297846+00:00"
+        },
+        "D": {
+          "rows": 14069,
+          "benign": 1113,
+          "malicious": 12956,
+          "first_ready_proxy_utc": "2018-07-20T21:44:50.298595+00:00",
+          "last_ready_proxy_utc": "2018-07-21T15:31:18.753048+00:00"
+        },
+        "D_evaluated": {
+          "rows": 0,
+          "benign": 0,
+          "malicious": 0,
+          "first_ready_proxy_utc": null,
+          "last_ready_proxy_utc": null
+        }
+      },
+      "status": "BLOCKED",
+      "reasons": [
+        "D_evaluated lacks at least one class with complete features",
+        "D has 14069 complete rows; needs more than 200000"
+      ],
+      "screening_seconds": 90.889
+    },
+    "52-1": {
+      "file": "iot23-52-1.log",
+      "bytes": 3070319722,
+      "sha256": "68796959779c4ec5b77bf0d40b220af2b4fa5550fc212725add1b48ae86f61a9",
+      "schema": [
+        "ts",
+        "uid",
+        "id.orig_h",
+        "id.orig_p",
+        "id.resp_h",
+        "id.resp_p",
+        "proto",
+        "service",
+        "duration",
+        "orig_bytes",
+        "resp_bytes",
+        "conn_state",
+        "local_orig",
+        "local_resp",
+        "missed_bytes",
+        "history",
+        "orig_pkts",
+        "orig_ip_bytes",
+        "resp_pkts",
+        "resp_ip_bytes",
+        "tunnel_parents",
+        "label",
+        "detailed-label"
+      ],
+      "first_flow_start_utc": "2019-03-08T12:24:32.736899+00:00",
+      "last_flow_start_utc": "2019-03-09T03:08:51.193613+00:00",
+      "last_complete_feature_ready_proxy_utc": "2019-03-09T03:08:51.193623+00:00",
+      "unique_uids": 19781378,
+      "rows_raw": {
+        "benign": 1794,
+        "malicious": 19779584
+      },
+      "rows_excluded": {
+        "benign": 0,
+        "malicious": 4
+      },
+      "invalid_by_feature": {
+        "duration": {
+          "benign": 0,
+          "malicious": 4
+        },
+        "orig_bytes": {
+          "benign": 0,
+          "malicious": 4
+        },
+        "resp_bytes": {
+          "benign": 0,
+          "malicious": 4
+        },
+        "missed_bytes": {
+          "benign": 0,
+          "malicious": 0
+        },
+        "orig_pkts": {
+          "benign": 0,
+          "malicious": 0
+        },
+        "orig_ip_bytes": {
+          "benign": 0,
+          "malicious": 0
+        },
+        "resp_pkts": {
+          "benign": 0,
+          "malicious": 0
+        },
+        "resp_ip_bytes": {
+          "benign": 0,
+          "malicious": 0
+        }
+      },
+      "detailed_labels_complete": {
+        "-": 1794,
+        "C&C": 6,
+        "C&C-FileDownload": 12,
+        "C&C-Mirai": 2,
+        "PartOfAHorizontalPortScan": 19779560
+      },
+      "support": {
+        "A": {
+          "rows": 7912549,
+          "benign": 647,
+          "malicious": 7911902,
+          "first_ready_proxy_utc": "2019-03-08T12:24:33.705344+00:00",
+          "last_ready_proxy_utc": "2019-03-08T18:18:51.641859+00:00"
+        },
+        "B": {
+          "rows": 3956275,
+          "benign": 401,
+          "malicious": 3955874,
+          "first_ready_proxy_utc": "2019-03-08T18:18:51.642106+00:00",
+          "last_ready_proxy_utc": "2019-03-08T21:15:28.518179+00:00"
+        },
+        "D": {
+          "rows": 7912550,
+          "benign": 746,
+          "malicious": 7911804,
+          "first_ready_proxy_utc": "2019-03-08T21:15:28.518183+00:00",
+          "last_ready_proxy_utc": "2019-03-09T03:08:51.193623+00:00"
+        },
+        "D_evaluated": {
+          "rows": 7712550,
+          "benign": 730,
+          "malicious": 7711820,
+          "first_ready_proxy_utc": "2019-03-08T21:24:27.233309+00:00",
+          "last_ready_proxy_utc": "2019-03-09T03:08:51.193623+00:00"
+        }
+      },
+      "status": "PASS",
+      "reasons": [],
+      "screening_seconds": 175.196
+    }
+  },
+  "status": "PASS",
+  "selected": "52-1",
+  "next_candidate": null
+}
