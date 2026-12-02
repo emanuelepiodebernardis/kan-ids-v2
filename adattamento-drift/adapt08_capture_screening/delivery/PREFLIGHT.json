@@ -1,6 +1,6 @@
 {
   "amendment_commit": "cb1d49a8df706bbda4265d8d0ea89120448546ee",
-  "execution_commit": "d15126832e60cf583658e5ff0e7eebe1dc56b8db",
+  "execution_commit": "92f6ab6f56b820a3b4dc8e9e5bd3c9973c405365",
   "source_hashes": {
     "adattamento-drift/adapt08_quartile_memory/run_pilot.py": "337c2e9f5e44890429978a93b015f408b0be8f25f8ca1a80d77e82ef5573bb85",
     "adattamento-drift/adapt08_quartile_memory/PROTOCOL.md": "66776c8233b314d278b7d82de783893b7437a67d577328c67aa3441a02122492",
@@ -16,7 +16,7 @@
     "adattamento-drift/ton_temporal/replay.py": "6869cd6b11247559ba50d08a1ffda19ebcd0d8d76bb910c1b10bef446ca103d5",
     "adattamento-drift/ton_temporal/soglia_bilanciata.py": "e2ab184bc7c3355a43bc96563ac1c79b4a4624e7dcc503612aa2597c0eec4155",
     "adattamento-drift/adapt08_capture_screening/AMENDMENT.md": "fe29c2ba5ad02547c7c2103cf0af5356912823e5d019a1f8ccc51b1a79020cb2",
-    "adattamento-drift/adapt08_capture_screening/screen_captures.py": "90e3bf5bb18a8515644dc89dcfcb51170da38c3ebaa1d72fcecab96c6d2788ed",
+    "adattamento-drift/adapt08_capture_screening/screen_captures.py": "a283ed5abe0123bc1c2af61d0ab2fe40c742b8eb0161e16427400299166f156d",
     "adattamento-drift/adapt08_quartile_memory/delivery/PREFLIGHT.json": "031323321a55fd6036f85126384cb1694425a987917d08684a4426214b8a5e86"
   },
   "environment": {
@@ -146,7 +146,7 @@
         "D_evaluated lacks at least one class with complete features",
         "D has 14069 complete rows; needs more than 200000"
       ],
-      "screening_seconds": 90.889
+      "screening_seconds": 88.877
     },
     "52-1": {
       "file": "iot23-52-1.log",
@@ -262,7 +262,7 @@
       },
       "status": "PASS",
       "reasons": [],
-      "screening_seconds": 175.196
+      "screening_seconds": 172.583
     }
   },
   "status": "PASS",
