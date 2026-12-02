@@ -26,9 +26,12 @@ Get-Content -Raw $adaptReport | ConvertFrom-Json | Select-Object status, selecte
 Il codice 0 indica la prima cattura idonea. Il codice 2 indica che tutte
 e tre sono state escluse. Il codice 3 indica che manca il log della
 successiva cattura nell’ordine. Dopo averlo acquisito, ripetere il comando
-con una nuova destinazione e `--previous $adaptReport`. Il runner verifica
-gli SHA-256 dei log delle esclusioni riutilizzate. Un log incompleto
-interrompe l’esecuzione come errore di input.
+con una nuova destinazione. Ogni esecuzione ricalcola l’idoneità dai log
+partendo dalla prima cattura preregistrata. Un log incompleto interrompe
+l’esecuzione come errore di input.
+
+Per riprodurre la consegna bastano i log della 7-1 e della 52-1. Il comando
+si arresta al PASS della 52-1 con codice 0.
 
 Per il confronto fra rendiconti verificare l’ordine, l’esito, la cattura
 selezionata e, per ogni log esaminato, SHA-256, supporti e ragioni. I tempi

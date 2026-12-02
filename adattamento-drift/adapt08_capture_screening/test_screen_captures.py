@@ -61,20 +61,18 @@ def test_missing_first_log_does_not_skip_to_later_capture(tmp_path, fake_inspect
     assert report["status"] == "WAITING_FOR_INPUT" and report["next_candidate"] == "7-1"
 
 
-def test_resume_verifies_excluded_log_before_reusing_record(tmp_path, fake_inspector):
+def test_new_execution_rechecks_earlier_capture_despite_saved_exclusion(
+    tmp_path, fake_inspector
+):
     write_status(tmp_path, "7-1", "BLOCKED")
     first = tmp_path / "first.json"
     assert screening.screen(tmp_path, first, METADATA) == 3
     write_status(tmp_path, "52-1", "PASS")
-    write_status(tmp_path, "7-1", "ALTERED")
-    with pytest.raises(
-        ValueError, match="prior structural exclusion cannot be verified"
-    ):
-        screening.screen(tmp_path, tmp_path / "invalid.json", METADATA, first)
-    assert fake_inspector == ["7-1"]
-    write_status(tmp_path, "7-1", "BLOCKED")
-    assert screening.screen(tmp_path, tmp_path / "valid.json", METADATA, first) == 0
-    assert fake_inspector == ["7-1", "52-1"]
+    write_status(tmp_path, "7-1", "PASS")
+    rerun = tmp_path / "rerun.json"
+    assert screening.screen(tmp_path, rerun, METADATA) == 0
+    assert fake_inspector == ["7-1", "7-1"]
+    assert json.loads(rerun.read_bytes())["selected"] == "7-1"
 
 
 def test_missing_footer_does_not_count_as_exclusion_or_advance(tmp_path):

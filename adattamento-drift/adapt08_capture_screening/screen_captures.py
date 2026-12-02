@@ -66,40 +66,10 @@ def screen_capture(path):
     return result
 
 
-def previous_exclusions(path, root, metadata):
-    previous = json.loads(path.read_bytes())
-    records = previous["captures"]
-    if (
-        previous["status"] != "WAITING_FOR_INPUT"
-        or previous["selected"] is not None
-        or previous["amendment_commit"] != AMENDMENT
-        or previous["source_hashes"] != metadata["source_hashes"]
-        or not 0 < len(records) < len(CANDIDATES)
-        or tuple(records) != CANDIDATES[: len(records)]
-        or previous["next_candidate"] != CANDIDATES[len(records)]
-    ):
-        raise ValueError(
-            "resume requires the same sources and the ordered, incomplete report"
-        )
-    for scenario, record in records.items():
-        log = original.log_path(root, scenario)
-        if (
-            record["status"] != "BLOCKED"
-            or not record["reasons"]
-            or record["file"] != log.name
-            or record["bytes"] != log.stat().st_size
-            or record["sha256"] != sha256(log)
-        ):
-            raise ValueError(
-                f"prior structural exclusion cannot be verified: {scenario}"
-            )
-    return records
-
-
-def screen(root, out, metadata, previous=None):
-    records = {} if previous is None else previous_exclusions(previous, root, metadata)
+def screen(root, out, metadata):
+    records = {}
     status, selected, next_candidate = "BLOCKED", None, None
-    for scenario in CANDIDATES[len(records) :]:
+    for scenario in CANDIDATES:
         log = original.log_path(root, scenario)
         if not log.is_file():
             status, next_candidate = "WAITING_FOR_INPUT", scenario
@@ -128,13 +98,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument(
-        "--previous", type=Path, help="resume from the prior WAITING_FOR_INPUT report"
-    )
     args = parser.parse_args()
     if args.out.exists():
         raise FileExistsError(args.out)
-    return screen(args.root, args.out, provenance(), args.previous)
+    return screen(args.root, args.out, provenance())
 
 
 if __name__ == "__main__":
