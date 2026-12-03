@@ -3,6 +3,7 @@
 import csv
 import json
 import sys
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
@@ -10,6 +11,53 @@ import run_pilot as pilot
 from adapt06_prospective_gate.core import MemoryEntry
 
 primary = pilot.primary
+AMENDED_PREFLIGHT = (
+    pilot.HERE.parent / "adapt08_capture_screening/delivery/PREFLIGHT.json"
+)
+
+
+def test_approved_amended_preflight_admits_52_1(tmp_path, monkeypatch):
+    approved = json.loads(AMENDED_PREFLIGHT.read_bytes())["captures"]["52-1"]
+    log = SimpleNamespace(
+        name="iot23-52-1.log", stat=lambda: SimpleNamespace(st_size=approved["bytes"])
+    )
+
+    def selected_path(root, scenario):
+        assert root == tmp_path and scenario == "52-1"
+        return log
+
+    monkeypatch.setattr(pilot, "log_path", selected_path)
+    monkeypatch.setattr(
+        pilot.source, "sha256", lambda path: approved["sha256"] if path is log else None
+    )
+    scenario, record, accepted = pilot.checked_input(tmp_path, AMENDED_PREFLIGHT)
+    assert scenario == "52-1" and accepted is log
+    support = record["support"]["D_evaluated"]
+    assert (support["benign"], support["malicious"]) == (730, 7_711_820)
+
+    monkeypatch.setattr(pilot.source, "sha256", lambda path: "0" * 64)
+    with pytest.raises(ValueError, match="log does not match"):
+        pilot.checked_input(tmp_path, AMENDED_PREFLIGHT)
+
+
+@pytest.mark.parametrize("field", ["candidate_order", "source_hashes", "input_hash"])
+def test_amended_preflight_rejects_tampering_before_opening_log(tmp_path, field):
+    changed = json.loads(AMENDED_PREFLIGHT.read_bytes())
+    if field == "candidate_order":
+        changed[field].reverse()
+        message = "approved order and first PASS"
+    elif field == "source_hashes":
+        changed[field][next(iter(changed[field]))] = "0" * 64
+        message = "amended preflight SHA-256"
+    else:
+        changed["captures"]["52-1"]["sha256"] = "0" * 64
+        message = "amended preflight SHA-256"
+    path = tmp_path / "modified.json"
+    path.write_text(
+        json.dumps(changed, indent=2) + "\n", encoding="utf-8", newline="\n"
+    )
+    with pytest.raises(ValueError, match=message):
+        pilot.checked_input(tmp_path, path)
 
 
 def test_linear_quartiles_collapse_equal_edges_and_assign_boundary_up():

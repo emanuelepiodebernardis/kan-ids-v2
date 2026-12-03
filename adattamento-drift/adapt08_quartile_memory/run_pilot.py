@@ -31,6 +31,12 @@ from adapt06i_recurring_feedback.pilot import (
 PROTOCOL = "cadd42d3202643dc7c71ee9c46ec84854a41f140"
 BASE = "7ec22ac801bc7b880c9a9b6f9911f2d9585f2cfa"
 CANDIDATES = ("60-1", "9-1")
+AMENDMENT = "cb1d49a8df706bbda4265d8d0ea89120448546ee"
+SCREENING_DELIVERY = "bb5c8856f3ee145e78e33b9dcc70c1752f72700c"
+SCREENING_ORDER = ("7-1", "52-1", "43-1")
+APPROVED_PREFLIGHT_SHA256 = (
+    "970475abcb17b8b27be800f973843844b519bf6b28aa51796be97c15fad25dee"
+)
 ARMS = ("frozen", "exact_live", "bands_fixed", "bands_live")
 FEATURE_COUNT = len(source.FEATURES)
 
@@ -162,10 +168,29 @@ def validate_support(support):
 
 
 def checked_input(root, path):
-    report = json.loads(path.read_bytes())
+    raw = path.read_bytes()
+    report = json.loads(raw)
     scenario = report["selected"]
     captures = report["captures"]
-    if (
+    if "amendment_commit" in report:
+        if (
+            report["amendment_commit"] != AMENDMENT
+            or tuple(report["candidate_order"]) != SCREENING_ORDER
+            or tuple(captures) != SCREENING_ORDER[:2]
+            or report["status"] != "PASS"
+            or scenario != "52-1"
+            or report["next_candidate"] is not None
+            or captures["7-1"]["status"] != "BLOCKED"
+            or captures[scenario]["status"] != "PASS"
+        ):
+            raise ValueError(
+                "amended preflight must preserve the approved order and first PASS"
+            )
+        if hashlib.sha256(raw).hexdigest() != APPROVED_PREFLIGHT_SHA256:
+            raise ValueError(
+                "amended preflight SHA-256 differs from the approved report"
+            )
+    elif (
         report["protocol_commit"] != PROTOCOL
         or report["status"] != "PASS"
         or scenario not in CANDIDATES
@@ -433,6 +458,17 @@ def run(root, report, out, commit, sources):
     if any(os.environ.get(name) != "1" for name in primary.THREADS):
         raise ValueError("configure all four thread limits to 1 before running")
     scenario, record, log = checked_input(root, report)
+    preflight_sha256 = source.sha256(report)
+    preflight_origin = {}
+    if scenario == "52-1":
+        if primary.git("merge-base", SCREENING_DELIVERY, commit) != SCREENING_DELIVERY:
+            raise ValueError("the approved screening delivery must precede the pilot")
+        if preflight_sha256 != APPROVED_PREFLIGHT_SHA256:
+            raise ValueError("amended preflight changed after admission")
+        preflight_origin = {
+            "amendment_commit": AMENDMENT,
+            "screening_delivery_commit": SCREENING_DELIVERY,
+        }
     started = perf_counter()
     data = primary.load_capture(log, record["support"])
     load_seconds = perf_counter() - started
@@ -476,7 +512,8 @@ def run(root, report, out, commit, sources):
             "execution_commit": commit,
             "scenario": scenario,
             "seed": primary.SEED,
-            "preflight_sha256": source.sha256(report),
+            "preflight_sha256": preflight_sha256,
+            **preflight_origin,
             "source_hashes": sources,
             "input": {name: record[name] for name in ("file", "sha256", "bytes")},
             "environment": {
