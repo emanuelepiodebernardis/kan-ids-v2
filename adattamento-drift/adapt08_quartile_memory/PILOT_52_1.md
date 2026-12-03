@@ -1,5 +1,7 @@
 # ADAPT-08 — esecuzione del pilot sulla 52-1
 
+[Risultati e nota del pilot](delivery_52_1/NOTE.md)
+
 Usare il log ufficiale `iot23-52-1.log` nella cartella locale degli input.
 Il [preflight approvato](../adapt08_capture_screening/delivery/PREFLIGHT.json)
 appartiene alla consegna `bb5c8856f3ee145e78e33b9dcc70c1752f72700c`.

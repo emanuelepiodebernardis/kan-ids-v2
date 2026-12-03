@@ -1,0 +1,4 @@
+candidate,control,attacks_recovered,attacks_lost,false_alarms_corrected,false_alarms_added,delta_tp,delta_fp,changed_rows,favorable
+bands_live,frozen,196,0,0,165,196,165,361,False
+bands_live,exact_live,196,0,0,165,196,165,361,False
+bands_live,bands_fixed,0,732,524,0,-732,-524,1256,False
