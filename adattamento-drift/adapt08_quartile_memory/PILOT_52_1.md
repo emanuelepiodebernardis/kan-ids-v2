@@ -2,7 +2,8 @@
 
 [Risultati e nota del pilot](delivery_52_1/NOTE.md)
 
-Usare il log ufficiale `iot23-52-1.log` nella cartella locale degli input.
+Salvare il log ufficiale come `iot23-52-1.log` nella cartella locale degli
+input. [Log 52-1](https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset/IndividualScenarios/CTU-IoT-Malware-Capture-52-1/bro/conn.log.labeled)
 Il [preflight approvato](../adapt08_capture_screening/delivery/PREFLIGHT.json)
 appartiene alla consegna `bb5c8856f3ee145e78e33b9dcc70c1752f72700c`.
 Il runner verifica l’ordine preregistrato e il primo PASS, lo SHA-256 del
@@ -39,3 +40,9 @@ e `FEEDBACK.csv` sono nel [dizionario dei CSV](COMMANDS.md#lettura-dei-csv).
 Le differenze appaiate usano sempre fasce aggiornate meno controllo.
 Il confronto principale usa come controllo le fasce fissate a inizio
 blocco 20. Il manifest registra gli hash, le versioni e i tempi.
+
+Per verificare la consegna, confrontare con il manifest gli SHA-256 dei
+sei prodotti elencati in `files`. Per confrontare una rigenerazione,
+verificare separatamente il digest `requested_id_role_sequence_sha256`,
+le istantanee FIT per blocco e i conteggi in `RESULTS.csv` e `PAIRS.csv`.
+I tempi e il picco di memoria descrivono la singola esecuzione.
