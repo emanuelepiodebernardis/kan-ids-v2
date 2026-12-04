@@ -1,0 +1,59 @@
+{
+  "duration": {
+    "a_min": 9.999999974752427e-07,
+    "a_max": 849.5499877929688,
+    "edges": [
+      1.9999999949504854e-06,
+      4.999999873689376e-06
+    ]
+  },
+  "orig_bytes": {
+    "a_min": 0.0,
+    "a_max": 1032.0,
+    "edges": [
+      0.0
+    ]
+  },
+  "resp_bytes": {
+    "a_min": 0.0,
+    "a_max": 139552.0,
+    "edges": [
+      0.0
+    ]
+  },
+  "missed_bytes": {
+    "a_min": 0.0,
+    "a_max": 1448.0,
+    "edges": [
+      0.0
+    ]
+  },
+  "orig_pkts": {
+    "a_min": 2.0,
+    "a_max": 958.0,
+    "edges": [
+      2.0
+    ]
+  },
+  "orig_ip_bytes": {
+    "a_min": 80.0,
+    "a_max": 52000.0,
+    "edges": [
+      80.0
+    ]
+  },
+  "resp_pkts": {
+    "a_min": 0.0,
+    "a_max": 1066.0,
+    "edges": [
+      0.0
+    ]
+  },
+  "resp_ip_bytes": {
+    "a_min": 0.0,
+    "a_max": 298520.0,
+    "edges": [
+      0.0
+    ]
+  }
+}
