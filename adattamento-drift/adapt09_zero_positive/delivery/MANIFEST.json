@@ -1,0 +1,111 @@
+{
+  "status": "PASS",
+  "base_commit": "6eb0c92423f218a518e183f620dd24cc96d13d14",
+  "protocol_commit": "3035b7fab92c2fa9a81415644d68e24d3f02fb90",
+  "execution_commit": "9b8729219163ec24026cf3ec2b09fe69bb5a4b61",
+  "scenario": "52-1",
+  "seed": 42,
+  "source_hashes": {
+    "adattamento-drift/adapt08_quartile_memory/run_pilot.py": "7c0691a1d9d0151b94c453365f0db8855884ae936d19f0d278e1cf662ad1d043",
+    "adattamento-drift/adapt08_quartile_memory/PROTOCOL.md": "66776c8233b314d278b7d82de783893b7437a67d577328c67aa3441a02122492",
+    "adattamento-drift/adapt07_independent_captures/run_primary.py": "604129dd33d98c98cb89810f42acb7a9bb79181917241fc83efff09ca6414e23",
+    "adattamento-drift/adapt07_independent_captures/capture_data.py": "343ed8f6698b441a200977f9b254fa119ffe7c8c6a3f204f0e777fadd470b4c9",
+    "adattamento-drift/adapt07_independent_captures/preflight.py": "d65fc5414fc6a1405f761499c7478d385002ebd90949ff26fce62fb2c0056295",
+    "adattamento-drift/adapt07_independent_captures/PREFLIGHT.json": "79d27be30ad12d89979bd3ea7ea8b966fabde95e56f6b4172a68329df62eea1c",
+    "adattamento-drift/adapt07_independent_captures/PREFLIGHT_35_1.json": "bedcf8cba86effc716a7249201a7736863e9e1148abf8d61aa7671a1d2f7b8fa",
+    "adattamento-drift/adapt06_prospective_gate/core.py": "8c52803db7ce258e8539cb68d03f92acb6b99e3983d8e3ff2adf8ae6819b8324",
+    "adattamento-drift/adapt06i_recurring_feedback/pilot.py": "59e7904aa6691ad8762ba51b53f1340508f55dba1c814f69ed62143d761aacf6",
+    "adattamento-drift/adapt05_occurrence/roles.py": "d7b800d90afd866f26269320ac4110f945d802b1d8b922e258f78d9a9973528d",
+    "adattamento-drift/ton_temporal/calibrazione_recente.py": "910630dc0541533097614d77fb3b5837aef384c1a05dcfd3d795e70f009250ea",
+    "adattamento-drift/ton_temporal/replay.py": "6869cd6b11247559ba50d08a1ffda19ebcd0d8d76bb910c1b10bef446ca103d5",
+    "adattamento-drift/ton_temporal/soglia_bilanciata.py": "e2ab184bc7c3355a43bc96563ac1c79b4a4624e7dcc503612aa2597c0eec4155",
+    "adattamento-drift/adapt09_zero_positive/run_zero_positive.py": "aac34e483394017eab7160c767bfbab5496ddb8054024319ca11a2e146890a59",
+    "adattamento-drift/adapt09_zero_positive/PROTOCOL.md": "67ba93fb307e8bfeb306cac84e0ffa7b751af586f3ff3187cba05fe3ffb69726",
+    "adattamento-drift/adapt08_quartile_memory/delivery_52_1/MANIFEST.json": "13a46b4787fedc47b33c89db9f0a2a4f6dacf2ec3f9cfbd70a9fff2adb0aaadf",
+    "adattamento-drift/adapt08_capture_screening/delivery/PREFLIGHT.json": "970475abcb17b8b27be800f973843844b519bf6b28aa51796be97c15fad25dee",
+    "adattamento-drift/adapt07_error_diagnosis/diagnose.py": "76e6c9ed02631399c680e0cad62dab6ad997ce9bbb5bad7b8fe6e4441cb53045"
+  },
+  "input": {
+    "file": "iot23-52-1.log",
+    "sha256": "68796959779c4ec5b77bf0d40b220af2b4fa5550fc212725add1b48ae86f61a9",
+    "bytes": 3070319722
+  },
+  "reference_execution_commit": "4946a5960383b46eddb2a132bb8734407b7d45c8",
+  "reference_files": {
+    "AB.npz": {
+      "sha256": "72a3a8b42261b377cf74ba875d4d1e0faae5e19fb3665cdd302cb5bf37db7ff6",
+      "bytes": 2080
+    },
+    "BLOCKS.csv": {
+      "sha256": "eb36dcd3461fa21e6b3356aa4d43a7eae670ff77ae011bbb6a46a4d22687b566",
+      "bytes": 115251
+    },
+    "FEEDBACK.csv": {
+      "sha256": "f76decb658b7926e0d8c58cd0bd1225e79b3e8b9f5be3b06160ecf69624e5458",
+      "bytes": 73562
+    },
+    "PAIRS.csv": {
+      "sha256": "39e740cf32f22425636a8bc65401c0478bbdf89970b47aecb3a117c7d9979bba",
+      "bytes": 288
+    },
+    "QUARTILES.json": {
+      "sha256": "d05fa1ccb7353faa2cf5977c0e1ceb5b79bf97734a449dc520bcd0933bab0c0c",
+      "bytes": 834
+    },
+    "RESULTS.csv": {
+      "sha256": "79e6bb5f38a22818920950da3be29da4e7b992df93801542003f04e46c6d8cd6",
+      "bytes": 540
+    }
+  },
+  "state_sha256": "72a3a8b42261b377cf74ba875d4d1e0faae5e19fb3665cdd302cb5bf37db7ff6",
+  "threshold": 7.312579692657117,
+  "zero_columns": [
+    "orig_bytes",
+    "resp_bytes",
+    "missed_bytes",
+    "resp_pkts",
+    "resp_ip_bytes"
+  ],
+  "evaluated_blocks": 772,
+  "verified_fit_snapshots": 792,
+  "requested_id_role_sequence_sha256": "617276fb8b9da656f0d791d49cd6d63cab9263481375b9c093416c52eab26507",
+  "requests": {
+    "CONTROL": 19781,
+    "RANDOM_FIT": 59344
+  },
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.7",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "scikit_learn": "1.7.2",
+    "threads": {
+      "OPENBLAS_NUM_THREADS": 1,
+      "OMP_NUM_THREADS": 1,
+      "MKL_NUM_THREADS": 1,
+      "NUMEXPR_NUM_THREADS": 1
+    }
+  },
+  "seconds": {
+    "load": 352.00495109986514,
+    "replay": 94.36053179996088
+  },
+  "files": {
+    "ATTRIBUTION.csv": {
+      "sha256": "9d141319079075eed99b8067455accb4540d11843173acfef6f0a564b46189dc",
+      "bytes": 341
+    },
+    "BLOCKS.csv": {
+      "sha256": "c611b2cd6e93824831f2f0cb9b5086a4bba9fa845f524e60a92830292e0acc5e",
+      "bytes": 98626
+    },
+    "PAIRS.csv": {
+      "sha256": "2450bc586a54ac78198318778d6971c3a50c15d02f21b77b9e36d2871d7f0992",
+      "bytes": 271
+    },
+    "RESULTS.csv": {
+      "sha256": "a32e3e9139f5657ba773d96e7a4bde27f7f60941d4a7e1d5e35359718b865e7e",
+      "bytes": 368
+    }
+  }
+}

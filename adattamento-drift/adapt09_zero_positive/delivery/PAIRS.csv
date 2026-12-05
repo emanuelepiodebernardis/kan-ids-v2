@@ -1,0 +1,4 @@
+candidate,control,attacks_recovered,attacks_lost,false_alarms_corrected,false_alarms_added,delta_tp,delta_fp,changed_rows,favorable
+zero_live,frozen,45,0,1,0,45,-1,46,True
+zero_live,original_live,37,188,166,0,-151,-166,391,False
+zero_live,zero_fixed,0,0,1,0,0,-1,1,False
