@@ -1,5 +1,7 @@
 # ADAPT-09 — riprodurre il confronto sulla 52-1
 
+[Prima tabella e interpretazione](delivery/NOTE.md)
+
 Eseguire dalla radice del clone al commit `execution_commit` del manifest.
 Usare il log ufficiale `iot23-52-1.log` nella cartella locale degli input.
 Il runner verifica lo SHA-256 del log, il preflight e i prodotti salvati
