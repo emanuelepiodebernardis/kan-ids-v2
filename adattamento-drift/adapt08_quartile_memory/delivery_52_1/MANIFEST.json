@@ -1,0 +1,104 @@
+{
+  "status": "PASS",
+  "protocol_commit": "cadd42d3202643dc7c71ee9c46ec84854a41f140",
+  "execution_commit": "4946a5960383b46eddb2a132bb8734407b7d45c8",
+  "scenario": "52-1",
+  "seed": 42,
+  "preflight_sha256": "970475abcb17b8b27be800f973843844b519bf6b28aa51796be97c15fad25dee",
+  "amendment_commit": "cb1d49a8df706bbda4265d8d0ea89120448546ee",
+  "screening_delivery_commit": "bb5c8856f3ee145e78e33b9dcc70c1752f72700c",
+  "source_hashes": {
+    "adattamento-drift/adapt08_quartile_memory/run_pilot.py": "7c0691a1d9d0151b94c453365f0db8855884ae936d19f0d278e1cf662ad1d043",
+    "adattamento-drift/adapt08_quartile_memory/PROTOCOL.md": "66776c8233b314d278b7d82de783893b7437a67d577328c67aa3441a02122492",
+    "adattamento-drift/adapt07_independent_captures/run_primary.py": "604129dd33d98c98cb89810f42acb7a9bb79181917241fc83efff09ca6414e23",
+    "adattamento-drift/adapt07_independent_captures/capture_data.py": "343ed8f6698b441a200977f9b254fa119ffe7c8c6a3f204f0e777fadd470b4c9",
+    "adattamento-drift/adapt07_independent_captures/preflight.py": "d65fc5414fc6a1405f761499c7478d385002ebd90949ff26fce62fb2c0056295",
+    "adattamento-drift/adapt07_independent_captures/PREFLIGHT.json": "79d27be30ad12d89979bd3ea7ea8b966fabde95e56f6b4172a68329df62eea1c",
+    "adattamento-drift/adapt07_independent_captures/PREFLIGHT_35_1.json": "bedcf8cba86effc716a7249201a7736863e9e1148abf8d61aa7671a1d2f7b8fa",
+    "adattamento-drift/adapt06_prospective_gate/core.py": "8c52803db7ce258e8539cb68d03f92acb6b99e3983d8e3ff2adf8ae6819b8324",
+    "adattamento-drift/adapt06i_recurring_feedback/pilot.py": "59e7904aa6691ad8762ba51b53f1340508f55dba1c814f69ed62143d761aacf6",
+    "adattamento-drift/adapt05_occurrence/roles.py": "d7b800d90afd866f26269320ac4110f945d802b1d8b922e258f78d9a9973528d",
+    "adattamento-drift/ton_temporal/calibrazione_recente.py": "910630dc0541533097614d77fb3b5837aef384c1a05dcfd3d795e70f009250ea",
+    "adattamento-drift/ton_temporal/replay.py": "6869cd6b11247559ba50d08a1ffda19ebcd0d8d76bb910c1b10bef446ca103d5",
+    "adattamento-drift/ton_temporal/soglia_bilanciata.py": "e2ab184bc7c3355a43bc96563ac1c79b4a4624e7dcc503612aa2597c0eec4155"
+  },
+  "input": {
+    "file": "iot23-52-1.log",
+    "sha256": "68796959779c4ec5b77bf0d40b220af2b4fa5550fc212725add1b48ae86f61a9",
+    "bytes": 3070319722
+  },
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.7",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "scikit_learn": "1.7.2",
+    "threads": {
+      "OPENBLAS_NUM_THREADS": 1,
+      "OMP_NUM_THREADS": 1,
+      "MKL_NUM_THREADS": 1,
+      "NUMEXPR_NUM_THREADS": 1
+    }
+  },
+  "base_initialization": {
+    "fit_seconds": 20.90663670003414,
+    "calibration_seconds": 42.32607850013301,
+    "fit_sample_rows": 400000,
+    "threshold": 7.312579692657117,
+    "calibration": {
+      "regola": "massimo della balanced accuracy su intero B, per uguaglianza esatta fra float64; fra i candidati a pari merito la mediana inferiore, cioe l indice (n-1)//2 sui candidati ordinati",
+      "balanced_accuracy": 0.976254245403934,
+      "richiamo_normali": 0.9526184538653366,
+      "richiamo_attacchi": 0.9998900369425315,
+      "candidate_totali": 660,
+      "candidate_a_pari_merito": 1,
+      "candidate_contigue": true,
+      "soglia_minima_a_pari_merito": 7.312579692657117,
+      "soglia_massima_a_pari_merito": 7.312579692657117,
+      "balanced_accuracy_a_zero": 0.5,
+      "normali": 401,
+      "attacchi": 3955874
+    },
+    "state_sha256": "72a3a8b42261b377cf74ba875d4d1e0faae5e19fb3665cdd302cb5bf37db7ff6"
+  },
+  "seconds": {
+    "load": 410.6051708001178,
+    "quartiles": 4.264159899903461,
+    "replay": 321.52725229994394
+  },
+  "peak_process_rss_mib": 2209.2,
+  "peak_process_rss_method": "GetProcessMemoryInfo",
+  "evaluated_blocks": 772,
+  "full_stream_blocks": 792,
+  "requested_id_role_sequence_sha256": "617276fb8b9da656f0d791d49cd6d63cab9263481375b9c093416c52eab26507",
+  "requests": {
+    "CONTROL": 19781,
+    "RANDOM_FIT": 59344
+  },
+  "files": {
+    "AB.npz": {
+      "sha256": "72a3a8b42261b377cf74ba875d4d1e0faae5e19fb3665cdd302cb5bf37db7ff6",
+      "bytes": 2080
+    },
+    "BLOCKS.csv": {
+      "sha256": "eb36dcd3461fa21e6b3356aa4d43a7eae670ff77ae011bbb6a46a4d22687b566",
+      "bytes": 115251
+    },
+    "FEEDBACK.csv": {
+      "sha256": "f76decb658b7926e0d8c58cd0bd1225e79b3e8b9f5be3b06160ecf69624e5458",
+      "bytes": 73562
+    },
+    "PAIRS.csv": {
+      "sha256": "39e740cf32f22425636a8bc65401c0478bbdf89970b47aecb3a117c7d9979bba",
+      "bytes": 288
+    },
+    "QUARTILES.json": {
+      "sha256": "d05fa1ccb7353faa2cf5977c0e1ceb5b79bf97734a449dc520bcd0933bab0c0c",
+      "bytes": 834
+    },
+    "RESULTS.csv": {
+      "sha256": "79e6bb5f38a22818920950da3be29da4e7b992df93801542003f04e46c6d8cd6",
+      "bytes": 540
+    }
+  }
+}
