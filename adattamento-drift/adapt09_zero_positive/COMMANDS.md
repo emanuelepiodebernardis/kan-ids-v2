@@ -41,6 +41,19 @@ restano sugli stessi flussi e quanti cambi si verificano altrove.
 Il manifest lega hash dei prodotti, ambiente e commit alle verifiche
 dei due riferimenti, del calendario di richieste e delle istantanee FIT.
 
-Per verificare i file consegnati, confrontare gli SHA-256 del manifest.
+## Verificare la consegna senza la cattura
+
+Dal checkout della consegna, eseguire dalla radice del clone:
+
+```text
+python -m pytest -q adattamento-drift/adapt09_zero_positive/test_delivery.py
+```
+
+I tre test verificano i file del manifest, riconciliano le confusioni
+con i 772 blocchi e i riferimenti ADAPT-08, e controllano le somme
+dei confronti appaiati e l’attribuzione sugli stessi flussi.
+
+## Confrontare una rigenerazione
+
 Per una rigenerazione, confrontare i quattro CSV e il digest del calendario.
 I tempi registrati si riferiscono alla singola esecuzione.

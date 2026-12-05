@@ -53,8 +53,10 @@ compreso il warm-up, e il digest del calendario coincidono con ADAPT-08.
 Le 79.125 richieste in D si dividono in 19.781 CONTROL e 59.344 RANDOM_FIT.
 Il protocollo è al commit `3035b7fab92c2fa9a81415644d68e24d3f02fb90`
 e il codice eseguito al commit `9b8729219163ec24026cf3ec2b09fe69bb5a4b61`.
-Sono passati 163 test mirati. Il risultato riguarda un solo replay di
-sviluppo sulla 52-1. La 43-1 resta disponibile per verifica indipendente.
+Sono passati 166 test mirati, inclusi tre controlli sui file consegnati
+che si possono eseguire senza la cattura. Il risultato riguarda un solo
+replay di sviluppo sulla 52-1. La 43-1 resta disponibile per verifica
+indipendente.
 
 [Risultati](RESULTS.csv) · [Confronti](PAIRS.csv) · [Attribuzione](ATTRIBUTION.csv) ·
 [Blocchi](BLOCKS.csv) · [Manifest](MANIFEST.json) · [Comandi](../COMMANDS.md)
