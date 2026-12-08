@@ -1,0 +1,156 @@
+{
+  "status": "BLOCKED",
+  "scenario": "43-1",
+  "protocol_commit": "147847f4a914d6b10ca3a23957067423e6eb1c02",
+  "preflight_commit": "03165986ccfe81698d708a38ef06d06c91024b85",
+  "source_hashes": {
+    "adattamento-drift/adapt08_quartile_memory/run_pilot.py": "7c0691a1d9d0151b94c453365f0db8855884ae936d19f0d278e1cf662ad1d043",
+    "adattamento-drift/adapt08_quartile_memory/PROTOCOL.md": "66776c8233b314d278b7d82de783893b7437a67d577328c67aa3441a02122492",
+    "adattamento-drift/adapt07_independent_captures/run_primary.py": "604129dd33d98c98cb89810f42acb7a9bb79181917241fc83efff09ca6414e23",
+    "adattamento-drift/adapt07_independent_captures/capture_data.py": "343ed8f6698b441a200977f9b254fa119ffe7c8c6a3f204f0e777fadd470b4c9",
+    "adattamento-drift/adapt07_independent_captures/preflight.py": "d65fc5414fc6a1405f761499c7478d385002ebd90949ff26fce62fb2c0056295",
+    "adattamento-drift/adapt07_independent_captures/PREFLIGHT.json": "79d27be30ad12d89979bd3ea7ea8b966fabde95e56f6b4172a68329df62eea1c",
+    "adattamento-drift/adapt07_independent_captures/PREFLIGHT_35_1.json": "bedcf8cba86effc716a7249201a7736863e9e1148abf8d61aa7671a1d2f7b8fa",
+    "adattamento-drift/adapt06_prospective_gate/core.py": "8c52803db7ce258e8539cb68d03f92acb6b99e3983d8e3ff2adf8ae6819b8324",
+    "adattamento-drift/adapt06i_recurring_feedback/pilot.py": "59e7904aa6691ad8762ba51b53f1340508f55dba1c814f69ed62143d761aacf6",
+    "adattamento-drift/adapt05_occurrence/roles.py": "d7b800d90afd866f26269320ac4110f945d802b1d8b922e258f78d9a9973528d",
+    "adattamento-drift/ton_temporal/calibrazione_recente.py": "910630dc0541533097614d77fb3b5837aef384c1a05dcfd3d795e70f009250ea",
+    "adattamento-drift/ton_temporal/replay.py": "6869cd6b11247559ba50d08a1ffda19ebcd0d8d76bb910c1b10bef446ca103d5",
+    "adattamento-drift/ton_temporal/soglia_bilanciata.py": "e2ab184bc7c3355a43bc96563ac1c79b4a4624e7dcc503612aa2597c0eec4155",
+    "adattamento-drift/adapt09_zero_positive/run_zero_positive.py": "aac34e483394017eab7160c767bfbab5496ddb8054024319ca11a2e146890a59",
+    "adattamento-drift/adapt09_zero_positive/PROTOCOL.md": "67ba93fb307e8bfeb306cac84e0ffa7b751af586f3ff3187cba05fe3ffb69726",
+    "adattamento-drift/adapt08_quartile_memory/delivery_52_1/MANIFEST.json": "13a46b4787fedc47b33c89db9f0a2a4f6dacf2ec3f9cfbd70a9fff2adb0aaadf",
+    "adattamento-drift/adapt08_capture_screening/delivery/PREFLIGHT.json": "970475abcb17b8b27be800f973843844b519bf6b28aa51796be97c15fad25dee",
+    "adattamento-drift/adapt07_error_diagnosis/diagnose.py": "76e6c9ed02631399c680e0cad62dab6ad997ce9bbb5bad7b8fe6e4441cb53045",
+    "adattamento-drift/adapt09_zero_positive/confirmation_43_1/preflight_43_1.py": "ea72133e99ea6908bda9e169b3fce9cde092d80f041713370865754d62cbf875",
+    "adattamento-drift/adapt09_zero_positive/confirmation_43_1/PROTOCOL.md": "1eb18ac0b0758b473acd4ec9a7ac5bd62f9f2ec4957c1e4eae7d695e7f7dbdaa",
+    "adattamento-drift/adapt08_quartile_memory/delivery/PREFLIGHT.json": "031323321a55fd6036f85126384cb1694425a987917d08684a4426214b8a5e86"
+  },
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.7",
+    "numpy": "2.3.5"
+  },
+  "seconds": 2421.958838699851,
+  "support_csv_sha256": "462ab02da2a953dbf67970332a85018368792f83ba357a6311a11cd8b01fd45f",
+  "capture": {
+    "file": "iot23-43-1.log",
+    "bytes": 9363261631,
+    "sha256": "b2b485367edf1319a78914da346cc12fc54f4d178822efccd4e86b016599c5e7",
+    "schema": [
+      "ts",
+      "uid",
+      "id.orig_h",
+      "id.orig_p",
+      "id.resp_h",
+      "id.resp_p",
+      "proto",
+      "service",
+      "duration",
+      "orig_bytes",
+      "resp_bytes",
+      "conn_state",
+      "local_orig",
+      "local_resp",
+      "missed_bytes",
+      "history",
+      "orig_pkts",
+      "orig_ip_bytes",
+      "resp_pkts",
+      "resp_ip_bytes",
+      "tunnel_parents",
+      "label",
+      "detailed-label"
+    ],
+    "first_flow_start_utc": "2019-01-10T18:22:53.721089+00:00",
+    "last_flow_start_utc": "2019-01-10T19:28:24.180328+00:00",
+    "last_complete_feature_ready_proxy_utc": "2019-01-10T19:28:24.030921+00:00",
+    "unique_uids": 67321809,
+    "rows_raw": {
+      "benign": 20574934,
+      "malicious": 46746875
+    },
+    "rows_excluded": {
+      "benign": 20574311,
+      "malicious": 46676653
+    },
+    "invalid_by_feature": {
+      "duration": {
+        "benign": 20574311,
+        "malicious": 46676653
+      },
+      "orig_bytes": {
+        "benign": 20574311,
+        "malicious": 46676653
+      },
+      "resp_bytes": {
+        "benign": 20574311,
+        "malicious": 46676653
+      },
+      "missed_bytes": {
+        "benign": 0,
+        "malicious": 0
+      },
+      "orig_pkts": {
+        "benign": 0,
+        "malicious": 0
+      },
+      "orig_ip_bytes": {
+        "benign": 0,
+        "malicious": 0
+      },
+      "resp_pkts": {
+        "benign": 0,
+        "malicious": 0
+      },
+      "resp_ip_bytes": {
+        "benign": 0,
+        "malicious": 0
+      }
+    },
+    "detailed_labels_complete": {
+      "-": 623,
+      "C&C": 1788,
+      "C&C-FileDownload": 14,
+      "DDoS": 65803,
+      "FileDownload": 1,
+      "Okiru": 211,
+      "PartOfAHorizontalPortScan": 2405
+    },
+    "support": {
+      "A": {
+        "rows": 28338,
+        "benign": 406,
+        "malicious": 27932,
+        "first_ready_proxy_utc": "2019-01-10T18:22:53.727080+00:00",
+        "last_ready_proxy_utc": "2019-01-10T19:09:40.610138+00:00"
+      },
+      "B": {
+        "rows": 14169,
+        "benign": 4,
+        "malicious": 14165,
+        "first_ready_proxy_utc": "2019-01-10T19:09:40.610145+00:00",
+        "last_ready_proxy_utc": "2019-01-10T19:09:41.378933+00:00"
+      },
+      "D": {
+        "rows": 28338,
+        "benign": 213,
+        "malicious": 28125,
+        "first_ready_proxy_utc": "2019-01-10T19:09:41.378939+00:00",
+        "last_ready_proxy_utc": "2019-01-10T19:28:24.030921+00:00"
+      },
+      "D_evaluated": {
+        "rows": 0,
+        "benign": 0,
+        "malicious": 0,
+        "first_ready_proxy_utc": null,
+        "last_ready_proxy_utc": null
+      }
+    },
+    "status": "BLOCKED",
+    "reasons": [
+      "D_evaluated lacks at least one class with complete features",
+      "D has 28338 complete rows; needs more than 200000"
+    ]
+  }
+}
