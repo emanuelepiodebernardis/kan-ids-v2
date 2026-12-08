@@ -21,7 +21,7 @@ e `resp_bytes`. I supporti della tabella si riferiscono ai flussi completi
 ordinati per completamento e divisi cronologicamente al 40/20/40%.
 
 Il download ha restituito 9.363.261.631 byte con il marcatore di chiusura.
-Lo SHA-256 del log, confermato da una verifica indipendente, è
+Lo SHA-256 del log, ricalcolato anche con `Get-FileHash`, è
 `b2b485367edf1319a78914da346cc12fc54f4d178822efccd4e86b016599c5e7`.
 [Log ufficiale IoT-23](https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset/IndividualScenarios/CTU-IoT-Malware-Capture-43-1/labeled/)
 

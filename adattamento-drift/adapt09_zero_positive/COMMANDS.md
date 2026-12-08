@@ -2,6 +2,10 @@
 
 [Prima tabella e interpretazione](delivery/NOTE.md)
 
+La verifica strutturale successiva sulla 43-1 è documentata a parte.
+[Esito della 43-1](confirmation_43_1/delivery/NOTE.md) ·
+[Comando del preflight](confirmation_43_1/COMMANDS.md)
+
 Eseguire dalla radice del clone al commit `execution_commit` del manifest.
 Usare il log ufficiale `iot23-52-1.log` nella cartella locale degli input.
 Il runner verifica lo SHA-256 del log, il preflight e i prodotti salvati
