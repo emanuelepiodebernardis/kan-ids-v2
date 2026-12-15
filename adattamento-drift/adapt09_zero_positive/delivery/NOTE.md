@@ -60,3 +60,8 @@ indipendente.
 
 [Risultati](RESULTS.csv) · [Confronti](PAIRS.csv) · [Attribuzione](ATTRIBUTION.csv) ·
 [Blocchi](BLOCKS.csv) · [Manifest](MANIFEST.json) · [Comandi](../COMMANDS.md)
+
+**Aggiornamento del 15 dicembre 2026.** Il preflight successivo sulla 43-1
+ha contato 28.338 flussi completi in D, tutti assorbiti dal warm-up
+preregistrato di 200.000 flussi. La verifica si è fermata prima del replay.
+[Esito e rendiconto del preflight 43-1](../confirmation_43_1/delivery/NOTE.md)
