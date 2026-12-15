@@ -1,0 +1,6 @@
+period,rows,benign,malicious
+A,28338,406,27932
+B,14169,4,14165
+D,28338,213,28125
+D_warmup,28338,213,28125
+D_evaluated,0,0,0
