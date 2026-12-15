@@ -91,8 +91,9 @@ un’etichetta della classe effettiva. Per i due gruppi della 48-1:
 | Attack | 841 | 398 | 443 |
 | C&C-HeartBeat-Attack | 788 | 367 | 421 |
 
-Le due frazioni citate nella scheda sono quindi rilevamenti corretti. Le
-quote di errori useranno FN e il denominatore della famiglia.
+Le due frazioni citate nella scheda sono quindi tassi di rilevamento.
+Il tasso di attacchi mancati usa come numeratore i FN e come
+denominatore gli attacchi della stessa famiglia.
 [Diagnosi 07 e tabella per gruppo](https://github.com/emanuelepiodebernardis/kan-ids-v2/tree/b7ca7580f0ae2fff0d212381da929f0f8698d67e/adattamento-drift/adapt07_error_diagnosis/delivery)
 
 Per la 52-1 sono disponibili `AB.npz`, `QUARTILES.json`, il
@@ -122,8 +123,9 @@ transizioni appaiate. Una discrepanza ferma la diagnosi e viene documentata.
 La futura attribuzione deve distinguere:
 
 - **Opportunità.** Prima comparsa o evidenza insufficiente nella storia
-  fino a `k−2` per raggiungere tre ID distinti da due blocchi. Le
-  occorrenze osservate in `k−1` si annotano separatamente.
+  di D fino a `k−2` per raggiungere tre ID distinti da due blocchi. Le
+  occorrenze osservate in `k−1` si annotano separatamente. La presenza
+  in A/B/C entra nello strato visto/nuovo.
 - **Selezione e ritardo.** Evidenza potenzialmente disponibile che non
   entra nelle richieste FIT ed evidenza effettivamente richiesta e ancora
   pendente. Il solo fatto che un flusso sia ricorrente non implica che la
@@ -137,7 +139,10 @@ Le sei categorie storiche 07 restano leggibili separatamente. La nuova
 prima causa deve essere esclusiva e verificabile, con precedenze fissate
 in revisione, una voce indeterminata e indicatori distinti per
 sovrapposizioni. I totali delle cause devono chiudere sui FN e FP di
-ciascun blocco, famiglia e seed. Calcolare separatamente i conflitti
+ciascun blocco, famiglia e seed. Per le quote delle cause usare come
+denominatore gli errori della classe nello stesso strato. Per i tassi
+d’errore usare i flussi della classe nello strato e indicare quando il
+denominatore è zero. Calcolare separatamente i conflitti
 globali, nel blocco e nel prefisso causale. Il minimo empirico
 `Σₓ min(n₀(x), n₁(x))` vale per una decisione binaria fissa per
 chiave sullo stesso insieme. Il denominatore è il numero di flussi
@@ -190,11 +195,11 @@ etichette offline della diagnosi.
 | IOT-48-1 | Lettura Zeek, ripristino AB e ricostruzione della policy 07 | 5–15 min. Riferimento primario circa 108 s di caricamento e 69 s di replay. |
 | IOT-52 | Controllo opzionale Fixed/Live e delle due codifiche | 10–25 min se richiesto. Riferimento 09 circa 352 s di caricamento e 94 s di replay. |
 
-Sono stime di esecuzione per file locali, non misure di ADAPT-10.
-Implementazione della traccia, riconciliazione, analisi e revisione
-rientrano nella stima di **5 giorni lavorativi, fino a 10 se occorre la
-ricostruzione per riga**. Per questa prima consegna la proposta è **un
-giorno lavorativo dall’avvio concordato**.
+Le stime operative derivano dai tempi storici sui file locali.
+L’inventario e la proposta sono pronti. Se occorre la ricostruzione per
+riga, la stima complessiva è di **dieci giorni lavorativi
+dall’approvazione del protocollo**, inclusi implementazione della
+traccia, riconciliazione, analisi e revisione.
 
 La scheda prevede che dopo il riesame si consegnino codice, comando,
 manifest, tabella delle cause con denominatori, figura per blocco e

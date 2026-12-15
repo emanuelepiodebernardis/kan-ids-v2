@@ -18,22 +18,26 @@ ID precedenti distinti in almeno due blocchi entro `k−2`.
 Su TON mi aspetto che alcune chiavi già ricorrenti perdano evidenza tra
 selezione, arrivo e permanenza. Nei cinque seed della stessa cattura 06I,
 Live guadagna TP e riduce FP contro entrambi i riferimenti in quattro
-seed. L’ipotesi si indebolirebbe se gli errori con precedenti sufficienti
-fossero concentrati soprattutto su chiavi conflittuali o su decisioni
-errate malgrado evidenza residente concorde. Sulla 52-1 le nuove fasce
+seed. Tra gli errori con precedenti sufficienti, mi aspetto che
+selezione, arrivo e permanenza spieghino più casi del conflitto e della
+decisione con evidenza utilizzabile. Un risultato inverso nei singoli
+seed indebolirebbe l’ipotesi. Sulla 52-1 le nuove fasce
 Fixed recuperano già tutti i 45 attacchi aggiuntivi rispetto a Frozen/B.
 Live corregge un ulteriore FP. La terrei come controllo della codifica.
 [Inventario e riferimenti](INVENTARIO.md)
 
 ## Verifica minima proposta
 
-Dopo approvazione, ricostruire all’occorrenza punteggio pre-soglia,
-soglia, versione del modello, predizioni e stato da blocco 0, con gli
-stati A/B e il calendario originali. Valutare dal blocco 20. Fermarsi
+Dopo approvazione, verificare prima TON al seed 42 e la 48-1.
+Ricostruire all’occorrenza punteggio pre-soglia, soglia, versione del
+modello, predizioni e stato da blocco 0, con gli stati A/B e il
+calendario originali. Valutare dal blocco 20. Fermarsi
 alla prima discrepanza in identità degli input e delle richieste,
 istantanee FIT, confusioni per blocco o transizioni appaiate. Confrontare
 Live, Fixed e Frozen/B sugli stessi ID e riconciliare tutti i FN e FP
-per blocco, famiglia e seed. Nessun nuovo fit o taratura.
+per blocco, famiglia e seed. Estendere agli altri seed e alla 35-1
+solo dopo la riconciliazione dei riferimenti iniziali. Nessun nuovo
+fit o taratura.
 
 Per ogni errore, verificare prima le opportunità in tutta la storia
 osservabile fino a `k−2`, poi le richieste FIT, l’arrivo, la permanenza,
@@ -54,10 +58,10 @@ invariati viene prima di qualunque sensibilità sui duplicati.
 
 ## Consegna e decisione
 
-Per il primo contributo propongo un giorno lavorativo, con avvio da
-concordare. Dopo il riesame, la stima della diagnosi è di cinque giorni
-lavorativi, fino a dieci se occorre ricostruire e verificare la traccia
-per riga. L’esito atteso è una separazione delle cause supportata da
+L’inventario e la proposta sono pronti per il riesame. Se occorre
+ricostruire e verificare la traccia per riga, propongo una stima di
+**dieci giorni lavorativi dall’approvazione del protocollo** per la
+diagnosi. L’esito atteso è una separazione delle cause supportata da
 conteggi e denominatori, con tabella e figura temporale per famiglia.
 Gli errori che persistono con tutta l’informazione passata motiverebbero
 una discussione su ADAPT-11. Il passaggio andrebbe deciso insieme.
