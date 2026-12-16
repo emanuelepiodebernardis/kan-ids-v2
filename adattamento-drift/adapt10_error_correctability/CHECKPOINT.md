@@ -28,7 +28,7 @@ anche per famiglia. [Manifest di riconciliazione](risultati/RECONCILIATION_MANIF
 ## Opportunità sulla 48-1
 
 Il requisito temporale di tre ID distinti da almeno due blocchi
-entro k−2 è soddisfatto in **6 FN su 864**. Per 773 FN la chiave
+entro k−2 è soddisfatto in **6 FN su 864 (0,69%)**. Per 773 FN la chiave
 compare per la prima volta e in altri 85 il tempo disponibile è
 insufficiente a raggiungere il requisito.
 

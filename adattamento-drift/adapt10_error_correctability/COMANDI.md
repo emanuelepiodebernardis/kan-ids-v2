@@ -8,7 +8,7 @@ stati GAM, il log Zeek 48-1 e i riferimenti descritti nell’inventario.
 
 La riconciliazione è stata eseguita al commit
 `b5de9df04ae50ac09db1e13adf5c476f1815361a`. La diagnosi è stata
-eseguita al commit `4566e8b750297a1d413834f81d98dc63590c6d04`.
+eseguita al commit `9cd0842beb5b404a976131c0a35d826b8c7a8914`.
 Il checkout della consegna contiene entrambi i programmi.
 
 ## 1. Riconciliare i riferimenti e salvare la traccia locale
@@ -55,7 +55,10 @@ rimane esterna a Git.
 if ($LASTEXITCODE -ne 0) { throw 'Diagnosi ADAPT-10 fallita' }
 ```
 
-Il secondo comando verifica tabella e tracce prima di leggerle.
+Il secondo comando verifica tabella e tracce prima della diagnosi.
+Controlla la soglia stretta di Frozen/B, la frontiera del warm-up,
+l’ultimo blocco parziale e il ritardo delle richieste per ogni
+istantanea FIT, anche nei blocchi senza errori.
 `OSTACOLI_PER_BLOCCO.csv` riporta gli strati con almeno un errore
 Frozen/B. Le colonne `cause_*` formano una partizione.
 `opportunity_cause_*` applica la stessa partizione agli errori

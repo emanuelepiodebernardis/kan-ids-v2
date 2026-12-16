@@ -1,7 +1,7 @@
 {
   "status": "PASS",
-  "execution_commit": "4566e8b750297a1d413834f81d98dc63590c6d04",
-  "script_sha256": "0b227222bf6de9d071e0ae3bacaf0768610557875cca98a5eb107c572a02b646",
+  "execution_commit": "9cd0842beb5b404a976131c0a35d826b8c7a8914",
+  "script_sha256": "c76aa5fdb3afda44bf088bd4ce1b51922a2573dd340e79b141d2b5de9b4baf0b",
   "reconciliation_manifest_sha256": "c07f7a24b221b1197f118606ee3dd415e061c34ded4c7d84cc0dce4aacc3efbe",
   "files": {
     "OSTACOLI_PER_BLOCCO.csv": {
