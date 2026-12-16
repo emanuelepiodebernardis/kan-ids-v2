@@ -160,7 +160,7 @@ def load_iot(args):
     model = reference07 / f"AB_{scenario}.npz"
     summary = next(
         item
-        for item in read_json(reference07 / "SUMMARY.json")["streams"]
+        for item in read_json(reference07 / "SUMMARY.json")["captures"]
         if item["dataset"] == IOT
     )
     return SimpleNamespace(
