@@ -128,7 +128,7 @@ def classify(keys, labels, earlier, arrived, previous, pending, resident, live, 
             ~resident_support,
             ~live_corrects,
         ),
-        list(range(5)),
+        [0, 1, 3, 2, 4],
         default=5,
     )
     factors = {
@@ -170,6 +170,14 @@ def outcome_counts(mask, cause, history, factors):
         )
     result.update(
         {f"factor_{name}": int((mask & value).sum()) for name, value in factors.items()}
+    )
+    opportunity_mask = mask & factors["opportunity"]
+    opportunity_counts = np.bincount(cause[opportunity_mask], minlength=len(CAUSES))
+    result.update(
+        {
+            f"opportunity_cause_{name}": int(value)
+            for name, value in zip(CAUSES, opportunity_counts, strict=True)
+        }
     )
     return result
 

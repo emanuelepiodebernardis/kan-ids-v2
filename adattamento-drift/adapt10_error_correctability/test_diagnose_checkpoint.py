@@ -42,6 +42,18 @@ def test_obstacles_are_exclusive_and_conflicts_are_also_counted_as_factors():
     assert outcome["factor_pending_closes_support_gap"] == 1
     assert outcome["factor_past_label_conflict"] == 1
     assert outcome["factor_resident_label_conflict"] == 1
+    assert outcome["historical_resident_conflict"] == 1
+    assert outcome["historical_resident_insufficient"] == 0
+    assert outcome["opportunity_cause_conflict"] == 1
+    assert outcome["opportunity_cause_delay"] == 0
+    assert (
+        sum(
+            value
+            for key, value in outcome.items()
+            if key.startswith("opportunity_cause_")
+        )
+        == 5
+    )
     assert outcome["factor_observed_live_corrects"] == 1
     assert outcome["cause_indeterminate"] == 0
 
