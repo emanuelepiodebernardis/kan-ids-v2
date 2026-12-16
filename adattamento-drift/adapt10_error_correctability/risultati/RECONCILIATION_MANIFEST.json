@@ -1,0 +1,100 @@
+{
+  "status": "PASS",
+  "execution_commit": "b5de9df04ae50ac09db1e13adf5c476f1815361a",
+  "script_sha256": "4c1ed4bc4f887aa88f40d3df91ad9e5ac67a0c5223aa8666c6003428e5f22b8d",
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.7",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "scikit_learn": "1.7.2"
+  },
+  "streams": [
+    {
+      "dataset": "ton",
+      "seed": 42,
+      "names": [
+        "normal",
+        "password",
+        "xss",
+        "ransomware",
+        "backdoor",
+        "mitm"
+      ],
+      "threshold": 7.1635667083378625,
+      "blocks": 355,
+      "evaluated_blocks": 335,
+      "rows": 3549973,
+      "requested_sequence_sha256": "2f02280eace0102411f797d08168185d5456f2a78d2e53ae4afde5b3cd3f1d45",
+      "provenance": {
+        "report_sha256": "9dc5bdf9aaf985bc041b565458f6d32ec23caa372648bde414e7a1d52b2a2322",
+        "model_sha256": "5790508f28104bf9e49ad4262a07268f44eda1584f0f896a207c4f9a7b5d542d",
+        "model_metadata_sha256": "ec4394292359bb29f8a3c50ceb2f9fbfad902d1f5dfc0d457e062fa359906488",
+        "frozen_weights_sha256": "2cbebef0e8266b471a4142fbc3e8d9ead3a6eea98f738ad62799cd6af642af5d",
+        "threshold_b": 7.1635667083378625,
+        "ordered_arrays_sha256": {
+          "X": "fcec9482a3b74da8b868c1bbd3dd25af87c732886a6b672d085be8606a471704",
+          "y": "4285aeac4896392065e19d9a623ac748dc4a91d17c72471da1c6243c4768e5c2",
+          "row_id": "a5a3ad920c60c5fe9d3babe71301d25baa3a825f0b6a6b0026346cbb71097af5"
+        },
+        "archive_sha256": "91c2cf5c3fae62b1b6009714ed4a33560e5077e8cad647d87ad1c1cb9fb30eef",
+        "run_manifest_sha256": "ef9cdaa55565e9ea62d8e8748ec649649a2cadb78a63ffb5e9e10973396596da",
+        "reference_manifest_sha256": "c3a64c6779905b26378eecb28a16f9151ef1c18c91645561c8350b8b05516c75",
+        "registered_D_arrays": {
+          "X": "e79a06ba049b9a31317ce9704e57eb8b38849238bdba4b1a29fe17901e5333f1",
+          "y": "d8c5ca13dc1b1407c7923a12d84f80e9adba135e11fa62c721fd65b271b95a6b",
+          "tipo": "a8396b7c95d716d87de7872916800b9d2aa536c4f2ebd1f16c0e991183e55500",
+          "row_id": "7367b1531be0f4c7b3c3204c507d683169cb31e95eabc2dd75e265cb2cba771a",
+          "frt": "95b17d5d2594c1d3c1c82e3415507bfb470dbec8a5bfbbe2ab26abc0f17cfdb7",
+          "t_start": "144baf7798e58f75cc0a22682f2157cdf42bd6667fff07032d7f405a6e190cea",
+          "t_end": "95b17d5d2594c1d3c1c82e3415507bfb470dbec8a5bfbbe2ab26abc0f17cfdb7",
+          "tipi": "3ac3710e45838001647d1a17943cd627af2c0df42d5d064827bd383318bbdc1b"
+        }
+      },
+      "local_trace": {
+        "TRACE.npy": {
+          "bytes": 202348781,
+          "sha256": "bdb08cbfe9970a7f8c42617e5bedc21641aaa578209ff32a613bc8c32eeb5a23"
+        },
+        "FIT_START.npz": {
+          "bytes": 70677,
+          "sha256": "454a53918bdfd0e6b44856c5b4ec4f3834e01fed738589eca21dee024039794d"
+        }
+      }
+    },
+    {
+      "dataset": "iot23-48-1",
+      "seed": 42,
+      "names": [
+        "Malicious:C&C-HeartBeat-FileDownload",
+        "Malicious:PartOfAHorizontalPortScan",
+        "Malicious:Attack",
+        "Benign:-",
+        "Malicious:C&C-HeartBeat-Attack",
+        "Malicious:C&C-PartOfAHorizontalPortScan"
+      ],
+      "threshold": 8.185216613478064,
+      "blocks": 136,
+      "evaluated_blocks": 116,
+      "rows": 1357735,
+      "requested_sequence_sha256": "79847133f1ed7f6a63b9d3e42771bf21ba28106c5ab08791ccbd67a3b5cc98c1",
+      "provenance": {
+        "log_sha256": "9f69946243df93c199876c0783cb4b5fb188e6d2325c593858f2db8fb5fa847f",
+        "model_sha256": "9c306ea1acd98063bf78332aa094737987a8d8223aa3f625c768bb9b96faadb4",
+        "threshold_b": 8.185216613478064,
+        "reference_manifest_sha256": "88428e86a779fd947523bb3d42d9dd2151267fed67a2569325a4f4888aa9accd"
+      },
+      "local_trace": {
+        "TRACE.npy": {
+          "bytes": 77391215,
+          "sha256": "a54042e08915e0c93ab06e1375cbc322d7309f92f0c66c3a1035b6eb977eb079"
+        },
+        "FIT_START.npz": {
+          "bytes": 29572,
+          "sha256": "8cdb57b8207f8ad584f7bc93033f1e3f459e4d13e1887a82cff2a08397b7ba6a"
+        }
+      }
+    }
+  ],
+  "table_sha256": "d4e0cd878cd62ec27fcae77ec980d746c3e66f352d5dbfaa7318315b6bf1b54f"
+}
