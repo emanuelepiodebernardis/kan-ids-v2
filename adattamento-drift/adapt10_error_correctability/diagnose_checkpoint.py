@@ -10,6 +10,7 @@ import numpy as np
 from reconcile import (
     DRIFT,
     IOT,
+    TRACE_FIELDS,
     canonical_keys,
     checked_file,
     diagnosis07,
@@ -293,22 +294,89 @@ def verify_historical_groups(rows, statistics):
         )
 
 
+def checked_boundaries(trace, fit, stream):
+    """Validate prediction and feedback cutoffs even in blocks without errors."""
+    if trace.ndim != 1 or trace.dtype != TRACE_FIELDS or len(trace) != stream["rows"]:
+        raise ValueError("the trace shape or schema differs from reconciliation")
+    threshold = stream["threshold"]
+    if (
+        not np.isfinite(threshold)
+        or threshold != stream["provenance"]["threshold_b"]
+        or not np.isfinite(trace["score"]).all()
+        or not np.array_equal(trace["base"], trace["score"] > threshold)
+    ):
+        raise ValueError("Frozen/B differs from the saved strict score threshold")
+    if np.any(trace["label"] > 1) or np.any(
+        (trace["family"] < 0) | (trace["family"] >= len(stream["names"]))
+    ):
+        raise ValueError("unexpected class or family label in the trace")
+    bounds = np.r_[0, np.flatnonzero(np.diff(trace["block"])) + 1, len(trace)]
+    blocks = stream["blocks"]
+    block_ids = np.arange(blocks)
+    sizes = np.diff(bounds)
+    if (
+        blocks <= pilot.WARMUP
+        or stream["evaluated_blocks"] != blocks - pilot.WARMUP
+        or len(sizes) != blocks
+        or not np.array_equal(trace["block"][bounds[:-1]], block_ids)
+        or np.any(sizes[:-1] != pilot.BLOCK_SIZE)
+        or not 1 <= sizes[-1] <= pilot.BLOCK_SIZE
+    ):
+        raise ValueError("trace block coverage differs from reconciliation")
+    warmup = bounds[pilot.WARMUP]
+    first_end = bounds[pilot.WARMUP + 1]
+    if any(
+        np.any(trace[arm][:warmup] != -1)
+        or not np.isin(trace[arm][warmup:], (0, 1)).all()
+        for arm in ("fixed", "live")
+    ) or not np.array_equal(
+        trace["fixed"][warmup:first_end], trace["live"][warmup:first_end]
+    ):
+        raise ValueError("the Fixed/Live warm-up frontier differs")
+
+    order = np.argsort(trace["row_id"])
+    sorted_ids = trace["row_id"][order]
+    if np.any(sorted_ids[1:] == sorted_ids[:-1]):
+        raise ValueError("duplicate observation ID in the trace")
+    snapshots = fit["row_ids"]
+    offsets = fit["offsets"]
+    if (
+        offsets.shape != bounds.shape
+        or offsets.dtype.kind != "i"
+        or snapshots.ndim != 1
+        or snapshots.dtype.kind != "i"
+        or offsets[0] != 0
+        or offsets[-1] != len(snapshots)
+    ):
+        raise ValueError("FIT offset or snapshot coverage differs")
+    lengths = np.diff(offsets)
+    if np.any(lengths < 0) or np.any(lengths > pilot.FIT_CAPACITY):
+        raise ValueError("invalid FIT snapshot size")
+    for start, stop in itertools.pairwise(offsets):
+        ids = snapshots[start:stop]
+        if np.any(ids[1:] <= ids[:-1]):
+            raise ValueError("FIT snapshot IDs must be sorted and distinct")
+    locations = sorted_ids.searchsorted(snapshots)
+    if np.any(locations >= len(sorted_ids)) or not np.array_equal(
+        sorted_ids[locations], snapshots
+    ):
+        raise ValueError("FIT observation absent from the source trace")
+    positions = order[locations]
+    if np.any(
+        trace["block"][positions] > np.repeat(block_ids, lengths) - 2
+    ) or not np.all(trace["fit_requested"][positions]):
+        raise ValueError(
+            "FIT contains an observation before arrival or without a FIT request"
+        )
+    return bounds, offsets, positions
+
+
 def inspect_stream(trace, fit, stream):
+    bounds, offsets, fit_positions = checked_boundaries(trace, fit, stream)
     keys, indexes = np.unique(trace["key"], return_inverse=True)
     earlier, arrived = History(len(keys)), History(len(keys))
     inquiry, statistics, conflicts = [], [], []
-    order = np.argsort(trace["row_id"])
-    sorted_ids = trace["row_id"][order]
-    bounds = np.r_[0, np.flatnonzero(np.diff(trace["block"])) + 1, len(trace)]
-    if len(bounds) != stream["blocks"] + 1 or len(fit["offsets"]) != len(bounds):
-        raise ValueError("trace block or FIT coverage differs from reconnaissance")
-    snapshots = fit["row_ids"]
-    offsets = fit["offsets"]
-    fixed_positions = order[
-        sorted_ids.searchsorted(
-            snapshots[offsets[pilot.WARMUP] : offsets[pilot.WARMUP + 1]]
-        )
-    ]
+    fixed_positions = fit_positions[offsets[pilot.WARMUP] : offsets[pilot.WARMUP + 1]]
     for block, window in enumerate(itertools.pairwise(bounds)):
         start, stop = window
         if block >= 2:
@@ -363,17 +431,7 @@ def inspect_stream(trace, fit, stream):
         error = local["base"] != local["label"]
         if not error.any():
             continue
-        ids = snapshots[offsets[block] : offsets[block + 1]]
-        locations = sorted_ids.searchsorted(ids)
-        if np.any(locations >= len(sorted_ids)) or not np.array_equal(
-            sorted_ids[locations], ids
-        ):
-            raise ValueError("FIT observation absent from the source trace")
-        positions = order[locations]
-        if np.any(trace["block"][positions] > block - 2) or not np.all(
-            trace["fit_requested"][positions]
-        ):
-            raise ValueError("FIT contains an observation before arrival")
+        positions = fit_positions[offsets[block] : offsets[block + 1]]
         error_keys, truth = local_keys[error], local["label"][error]
         evidence = local_counts(
             indexes[positions],
@@ -513,6 +571,11 @@ def main():
     causes, families, conflicts, global_conflicts, strata = [], [], [], [], []
     for stream in manifest["streams"]:
         directory = args.reconciliation / stream["dataset"]
+        if stream["seed"] != 42 or set(stream["local_trace"]) != {
+            "TRACE.npy",
+            "FIT_START.npz",
+        }:
+            raise ValueError("unexpected seed or local trace inventory")
         for name, record in stream["local_trace"].items():
             checked_file(directory / name, record)
         trace = np.load(directory / "TRACE.npy", mmap_mode="r", allow_pickle=False)

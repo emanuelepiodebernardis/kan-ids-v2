@@ -1,6 +1,13 @@
 import numpy as np
-from diagnose_checkpoint import CAUSES, History, classify, outcome_counts
-from reconcile import canonical_keys
+import pytest
+from diagnose_checkpoint import (
+    CAUSES,
+    History,
+    checked_boundaries,
+    classify,
+    outcome_counts,
+)
+from reconcile import TRACE_FIELDS, canonical_keys, pilot
 
 
 def test_obstacles_are_exclusive_and_conflicts_are_also_counted_as_factors():
@@ -76,3 +83,60 @@ def test_finite_input_keys_join_signed_zero_and_distinguish_nonzero():
     keys = canonical_keys(x)
     assert keys[0] == keys[1]
     assert keys[1] != keys[2]
+
+
+@pytest.fixture
+def boundary_trace(monkeypatch):
+    monkeypatch.setattr(pilot, "BLOCK_SIZE", 2)
+    trace = np.zeros(43, dtype=TRACE_FIELDS)
+    trace["row_id"] = np.arange(100, 143)
+    trace["block"] = np.arange(43) // 2
+    trace["score"][:3] = [np.nextafter(1.0, -np.inf), 1.0, np.nextafter(1.0, np.inf)]
+    trace["base"][2] = 1
+    trace["fixed"][:40] = -1
+    trace["live"][:40] = -1
+    trace["fit_requested"][[36, 38]] = True
+    fit = {"offsets": np.array([0] * 21 + [1, 1]), "row_ids": np.array([136])}
+    stream = {
+        "rows": 43,
+        "blocks": 22,
+        "evaluated_blocks": 2,
+        "threshold": 1.0,
+        "provenance": {"threshold_b": 1.0},
+        "names": ["normal"],
+    }
+    return trace, fit, stream
+
+
+def test_accepts_exact_threshold_and_first_usable_fit_and_final_partial_block(
+    boundary_trace,
+):
+    trace, fit, stream = boundary_trace
+    bounds, offsets, positions = checked_boundaries(trace, fit, stream)
+    assert tuple(bounds[-3:]) == (40, 42, 43)
+    assert positions.tolist() == [36]
+    assert offsets[20:23].tolist() == [0, 1, 1]
+
+
+@pytest.mark.parametrize(
+    ("field", "index", "value", "message"),
+    [
+        ("base", 1, 1, "strict score threshold"),
+        ("live", 39, 0, "warm-up frontier"),
+        ("live", 40, 1, "warm-up frontier"),
+        ("fit_requested", 36, False, "without a FIT request"),
+        ("block", 42, 22, "block coverage"),
+    ],
+)
+def test_rejects_bad_trace_frontiers(boundary_trace, field, index, value, message):
+    trace, fit, stream = boundary_trace
+    trace[field][index] = value
+    with pytest.raises(ValueError, match=message):
+        checked_boundaries(trace, fit, stream)
+
+
+def test_rejects_fit_from_k_minus_1_even_with_a_fit_request(boundary_trace):
+    trace, fit, stream = boundary_trace
+    fit["row_ids"][0] = 138
+    with pytest.raises(ValueError, match="before arrival"):
+        checked_boundaries(trace, fit, stream)
