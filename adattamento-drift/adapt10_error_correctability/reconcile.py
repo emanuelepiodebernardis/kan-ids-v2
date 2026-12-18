@@ -1,4 +1,4 @@
-"""Reconcile TON seed 42 and IoT-23 48-1 against their saved references."""
+"""Reconcile the approved ADAPT-10 cases against their saved references."""
 
 import argparse
 import hashlib
@@ -26,9 +26,11 @@ from adapt06i_recurring_feedback import run as ton_run
 
 primary = diagnosis07.primary
 reference06i = DRIFT / "adapt06i_recurring_feedback/delivery"
+matrix06i = DRIFT / "adapt06i_recurring_feedback/ton_matrix"
 reference07 = DRIFT / "adapt07_independent_captures/primary"
-scenario = "48-1"
 IOT = "iot23-48-1"
+CHECKPOINT = (("ton", 42), (IOT, 42))
+EXTENSION = (("ton", 43), ("ton", 44), ("ton", 45), ("ton", 46), ("iot23-35-1", 42))
 TRACE_FIELDS = np.dtype(
     [
         ("row_id", "<i8"),
@@ -69,7 +71,11 @@ def read_json(path):
     return json.loads(path.read_bytes())
 
 
-def load_ton(args):
+def trace_directory(dataset, seed):
+    return f"{dataset}-seed{seed}" if dataset == "ton" and seed != 42 else dataset
+
+
+def load_ton(args, seed):
     _, identity = ton_run.verify_source_archive(args.ton_archive)
     manifest_path = args.ton_reports / "RUN_MANIFEST.json"
     if ton_run.file_sha256(manifest_path) != identity["run_manifest"]:
@@ -79,13 +85,15 @@ def load_ton(args):
         reports=args.ton_reports, data_root=args.ton_data, model_root=args.models
     )
     x, y, ids, report, _, provenance = ton_run.case_inputs(
-        "ton", inputs, identity, manifest
+        "ton", inputs, identity, manifest, seed=seed
     )
     archive_path = args.ton_data / "ton/D.npz"
     registered = ton_run.load_json(DRIFT / "review_extension/provenance/ton/D.json")
     with np.load(archive_path, allow_pickle=False) as data:
         family, names = data["tipo"], tuple(data["tipi"].tolist())
-    adapter, model, _ = ton_run.load_archived_adapter(args.models, "ton", "spline", 42)
+    adapter, model, _ = ton_run.load_archived_adapter(
+        args.models, "ton", "spline", seed
+    )
     if ton_run.file_sha256(model) != provenance["model_sha256"]:
         raise ValueError("unexpected Frozen/B model")
     state = adapter.initial_state
@@ -95,18 +103,26 @@ def load_ton(args):
     def score(values):
         return adapter.score(state, adapter.transform_block(values))
 
-    saved = read_json(reference06i / "MANIFEST.json")
-    if saved["streams"]["ton"] != provenance:
-        raise ValueError("TON inputs differ from the 06I reference")
-    for name in ("BLOCKS.csv", "DIFFERENCES.csv", "SUMMARY.json"):
-        checked_file(reference06i / name, saved["files"][name])
+    directory = reference06i if seed == 42 else matrix06i
+    saved = read_json(directory / "MANIFEST.json")
+    expected = saved["streams"]["ton"] if seed == 42 else saved["sources"][str(seed)]
+    archive_field = "source_06e_archive_sha256" if seed == 42 else "archive_06e_sha256"
+    if any(expected.get(key) != value for key, value in provenance.items()):
+        raise ValueError(f"TON seed {seed}: inputs differ from the 06I reference")
+    for name in (
+        "BLOCKS.csv",
+        "DIFFERENCES.csv" if seed == 42 else "SEEDS.csv",
+        "SUMMARY.json",
+    ):
+        checked_file(directory / name, saved["files"][name])
     archived = {
         int(row["block"]): row
-        for row in diagnosis07.read_csv(reference06i / "BLOCKS.csv")
-        if row["dataset"] == "ton" and row["seed"] == "42"
+        for row in diagnosis07.read_csv(directory / "BLOCKS.csv")
+        if row["dataset"] == "ton" and row["seed"] == str(seed)
     }
     return SimpleNamespace(
         name="ton",
+        seed=seed,
         features=x,
         labels=y,
         row_ids=ids,
@@ -119,10 +135,10 @@ def load_ton(args):
         digest=report["requested_id_sequence_sha256"],
         provenance={
             **provenance,
-            "archive_sha256": saved["source_06e_archive_sha256"],
+            "archive_sha256": saved[archive_field],
             "run_manifest_sha256": identity["run_manifest"],
             "reference_manifest_sha256": ton_run.file_sha256(
-                reference06i / "MANIFEST.json"
+                directory / "MANIFEST.json"
             ),
             "registered_D_arrays": registered["array_sha256"],
         },
@@ -144,7 +160,8 @@ def restore_score(path, expected_threshold):
     return lambda x: model.punteggio(transform(x))
 
 
-def load_iot(args):
+def load_iot(args, dataset):
+    scenario = dataset.removeprefix("iot23-")
     manifest = diagnosis07.verify_source(reference07, (scenario,))
     checked_file(reference07 / "RESULTS.csv", manifest["files"]["RESULTS.csv"])
     preflight_path = DRIFT / "adapt07_independent_captures/PREFLIGHT_35_1.json"
@@ -161,10 +178,12 @@ def load_iot(args):
     summary = next(
         item
         for item in read_json(reference07 / "SUMMARY.json")["captures"]
-        if item["dataset"] == IOT
+        if item["dataset"] == dataset
     )
     return SimpleNamespace(
-        name=IOT,
+        name=dataset,
+        seed=42,
+        scenario_number=int(scenario.split("-")[0]),
         features=capture.features[start:],
         labels=capture.labels[start:],
         row_ids=capture.row_ids[start:],
@@ -175,12 +194,12 @@ def load_iot(args):
         blocks={
             int(row["block"]): row
             for row in diagnosis07.read_csv(reference07 / "BLOCKS.csv")
-            if row["dataset"] == IOT
+            if row["dataset"] == dataset
         },
         source=[
             row
             for row in diagnosis07.read_csv(reference07 / "FEEDBACK.csv")
-            if row["dataset"] == IOT
+            if row["dataset"] == dataset
         ],
         digest=summary["requested_id_role_sequence_sha256"],
         provenance={
@@ -218,7 +237,7 @@ def measure(case, directory):
         window = slice(start, stop)
         x, y, ids = case.features[window], case.labels[window], case.row_ids[window]
         source = case.source[block]
-        here = f"{case.name}/{block}"
+        here = f"{case.name}/seed{case.seed}/{block}"
         if int(source["block"]) != block or int(source["rows"]) != len(y):
             raise ValueError(f"{here}: archived extent differs")
         entries = memory.copy_entries()
@@ -260,7 +279,7 @@ def measure(case, directory):
             totals.update(
                 rows=len(y), attacks=int(y.sum()), benign=int(len(y) - y.sum())
             )
-            if case.name == IOT:
+            if case.name != "ton":
                 primary.confusion_by_type(
                     case.family[window], y, predictions, group_counts
                 )
@@ -271,7 +290,7 @@ def measure(case, directory):
             if block and source["arrival_from_block"] != block - 1:
                 raise ValueError(f"{here}: archived arrival differs")
         else:
-            control, fit = primary.schedule(len(y), 48, block)
+            control, fit = primary.schedule(len(y), case.scenario_number, block)
             control_count = len(control)
             for indices in (control, fit):
                 request_digest.update(
@@ -346,14 +365,14 @@ def measure(case, directory):
 
     if request_digest.hexdigest() != case.digest:
         raise ValueError(f"{case.name}: original request sequence differs")
-    if case.name == IOT:
+    if case.name != "ton":
         expected = {
             row["type"]: row
             for row in diagnosis07.read_csv(reference07 / "TYPES.csv")
-            if row["dataset"] == IOT
+            if row["dataset"] == case.name
         }
         if {case.names[group] for group in group_counts} != expected.keys():
-            raise ValueError("48-1: original groups differ")
+            raise ValueError(f"{case.name}: original groups differ")
         for group, counts in group_counts.items():
             diagnosis07.check_row(
                 expected[case.names[group]], counts, case.names[group]
@@ -366,7 +385,7 @@ def measure(case, directory):
     trace.flush()
     return totals, {
         "dataset": case.name,
-        "seed": 42,
+        "seed": case.seed,
         "names": case.names,
         "threshold": case.threshold,
         "blocks": len(starts),
@@ -384,11 +403,11 @@ def measure(case, directory):
     }
 
 
-def output_rows(name, totals):
+def output_rows(name, seed, totals):
     for arm in pilot.ARMS:
         yield {
             "dataset": name,
-            "seed": 42,
+            "seed": seed,
             "policy": arm,
             **{metric: totals[f"{arm}_{metric}"] for metric in pilot.METRICS},
             "rows": totals["rows"],
@@ -402,6 +421,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for flag in ("ton-archive", "ton-reports", "ton-data", "models", "iot-log", "out"):
         parser.add_argument(f"--{flag}", type=Path, required=True)
+    parser.add_argument(
+        "--extension", action="store_true", help="use TON 43–46 and IoT-23 35-1"
+    )
     args = parser.parse_args()
     if args.out.resolve().is_relative_to(REPO):
         raise ValueError("row-level evidence requires a directory outside the checkout")
@@ -409,13 +431,13 @@ def main():
         raise ValueError("set the four documented thread limits to 1")
     args.out.mkdir(parents=True)
     manifests, rows = [], []
-    for load in (load_ton, load_iot):
-        case = load(args)
-        totals, manifest = measure(case, args.out / case.name)
-        rows.extend(output_rows(case.name, totals))
+    for dataset, seed in EXTENSION if args.extension else CHECKPOINT:
+        case = load_ton(args, seed) if dataset == "ton" else load_iot(args, dataset)
+        totals, manifest = measure(case, args.out / trace_directory(dataset, seed))
+        rows.extend(output_rows(dataset, seed, totals))
         manifests.append(manifest)
         print(
-            f"PASS {case.name}: {manifest['evaluated_blocks']} evaluated blocks",
+            f"PASS {dataset}/seed{seed}: {manifest['evaluated_blocks']} evaluated blocks",
             flush=True,
         )
         del case
