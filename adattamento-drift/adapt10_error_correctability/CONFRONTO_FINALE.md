@@ -19,10 +19,18 @@ e le soglie sono quelli archiviati per ogni caso.
 
 ## Valutazione per flusso
 
+Il segmento valutato parte dal blocco 20 incluso (indici da zero).
+Frozen/B usa il modello archiviato addestrato su A e la soglia
+archiviata calibrata su B. Fixed usa la memoria a chiave esatta
+fissata all’inizio del blocco 20. Live usa la stessa regola con
+memoria aggiornata causalmente.
+
 Il requisito temporale è di tre ID distinti della stessa chiave in
-almeno due blocchi entro k−2. La colonna «Selezione» conta le
-opportunità per le quali il supporto FIT arrivato è il primo
-ostacolo. Le ultime due colonne riportano i saldi appaiati di Live.
+almeno due blocchi entro k−2. La colonna «Selezione» conta gli FN
+con opportunità per i quali le richieste FIT già arrivate non
+raggiungono quel requisito, applicando l’ordine di attribuzione
+del protocollo. Le ultime due colonne riportano i saldi appaiati
+di Live sui medesimi flussi.
 
 | Caso | FN Frozen/B | FP Frozen/B | FN con opportunità | Selezione tra questi FN | ΔTP / ΔFP vs Frozen/B | ΔTP / ΔFP vs Fixed |
 |---|---:|---:|---:|---:|---:|---:|
@@ -53,8 +61,10 @@ Sulla **35-1**, 49 FN su 88 soddisfano il requisito temporale
 6 FN su 864 (0,69%), tutti nel gruppo C&C-HeartBeat-Attack.
 In entrambi i casi il primo ostacolo è la selezione per gli FN
 con opportunità. I tre metodi producono le stesse decisioni sulle
-due catture. Il supporto storico descrive un’opportunità temporale.
-Le correzioni si contano sulle predizioni appaiate effettive.
+due catture. Si osservano quindi zero correzioni effettive degli
+FN di Frozen/B. Il supporto storico descrive un’opportunità
+temporale. Le correzioni si contano sulle predizioni appaiate
+effettive.
 [Supporti per famiglia](estensione/METRICHE_PER_FAMIGLIA.csv)
 
 ## Valutazione a peso uniforme per chiave
@@ -73,10 +83,12 @@ media dei tassi per chiave. Un segno negativo indica meno errori.
 | IoT-23 35-1 | 0 | 0 | 0 | 0 |
 | IoT-23 48-1 | 0 | 0 | 0 | 0 |
 
-I denominatori per TON sono 1.794.206 chiavi sugli attacchi e
-83.832 sui flussi benigni per seed. Sulla 35-1 sono 1.009.123 e
-39.875 e sulla 48-1 sono 32.011 e 242. Con questo peso, su TON
-il tasso FN di Live cala leggermente e il tasso FP aumenta
+I denominatori per TON sono 1.794.206 chiavi presenti fra gli
+attacchi e 83.832 fra i flussi benigni per seed. Sulla 35-1 sono
+1.009.123 e 39.875, rispettivamente. Sulla 48-1 sono 32.011 e 242.
+Una chiave presente in entrambe le classi entra in entrambe le
+medie con il tasso calcolato nella classe corrispondente.
+Con questo peso, su TON il tasso FN di Live cala leggermente e il tasso FP aumenta
 leggermente in tutti i seed rispetto a entrambi i controlli.
 La riduzione dei falsi allarmi per flusso è quindi sensibile
 alla frequenza delle chiavi. Le tabelle riportano anche gli

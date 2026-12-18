@@ -1,8 +1,11 @@
 import hashlib
 import json
+import sys
+from pathlib import Path
 
 import numpy as np
 import pytest
+from compare_extension import main as compare_extension
 from diagnose_checkpoint import (
     CAUSES,
     History,
@@ -12,7 +15,7 @@ from diagnose_checkpoint import (
     load_reconciliation,
     outcome_counts,
 )
-from reconcile import TRACE_FIELDS, canonical_keys, pilot, trace_directory
+from reconcile import TRACE_FIELDS, canonical_keys, checked_file, pilot, trace_directory
 
 
 def test_obstacles_are_exclusive_and_conflicts_are_also_counted_as_factors():
@@ -184,3 +187,39 @@ def test_reconciliation_checks_every_policy_for_the_requested_seed(tmp_path):
     manifest.write_text(json.dumps(metadata), encoding="utf-8")
     with pytest.raises(ValueError, match="lacks an agreed case or policy"):
         load_reconciliation(tmp_path, (("ton", 43),))
+
+
+def test_published_comparisons_reproduce_from_linked_manifests(tmp_path, monkeypatch):
+    root = Path(__file__).resolve().parent
+    delivery = root / "estensione"
+    recon_file = delivery / "RECONCILIATION_MANIFEST.json"
+    diagnostic_file = delivery / "DIAGNOSTIC_MANIFEST.json"
+    reconciliation = json.loads(recon_file.read_bytes())
+    diagnostic = json.loads(diagnostic_file.read_bytes())
+    published = json.loads((delivery / "COMPARISON_MANIFEST.json").read_bytes())
+
+    def sha(path):
+        return hashlib.sha256(path.read_bytes()).hexdigest()
+
+    assert sha(delivery / "RECONCILIATION.csv") == reconciliation["table_sha256"]
+    assert sha(recon_file) == diagnostic["reconciliation_manifest_sha256"]
+    checkpoint = root / "risultati" / recon_file.name
+    assert sha(checkpoint) == diagnostic["checkpoint_reconciliation_manifest_sha256"]
+    assert sha(diagnostic_file) == published["diagnostic_manifest_sha256"]
+    for name, metadata in diagnostic["files"].items():
+        checked_file(delivery / name, metadata)
+
+    out = tmp_path / "comparison"
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        ["compare_extension.py", "--diagnostic", str(delivery), "--out", str(out)],
+    )
+    compare_extension()
+    assert set(published["files"]) == {
+        "CONFRONTO_PER_FLUSSO.csv",
+        "CONFRONTO_PER_CHIAVE.csv",
+    }
+    for name, metadata in published["files"].items():
+        checked_file(delivery / name, metadata)
+        checked_file(out / name, metadata)
