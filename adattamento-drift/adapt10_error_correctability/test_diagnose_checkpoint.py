@@ -1,3 +1,6 @@
+import hashlib
+import json
+
 import numpy as np
 import pytest
 from diagnose_checkpoint import (
@@ -5,9 +8,11 @@ from diagnose_checkpoint import (
     History,
     checked_boundaries,
     classify,
+    keyed_rates,
+    load_reconciliation,
     outcome_counts,
 )
-from reconcile import TRACE_FIELDS, canonical_keys, pilot
+from reconcile import TRACE_FIELDS, canonical_keys, pilot, trace_directory
 
 
 def test_obstacles_are_exclusive_and_conflicts_are_also_counted_as_factors():
@@ -140,3 +145,42 @@ def test_rejects_fit_from_k_minus_1_even_with_a_fit_request(boundary_trace):
     fit["row_ids"][0] = 138
     with pytest.raises(ValueError, match="before arrival"):
         checked_boundaries(trace, fit, stream)
+
+
+def test_flow_and_equal_key_rates_use_distinct_denominators():
+    trace = np.zeros(4, dtype=TRACE_FIELDS)
+    trace["block"] = 20
+    trace["base"] = [1, 1, 1, 0]
+    trace["live"] = [0, 0, 0, 1]
+    keys = np.array([0, 0, 0, 1])
+    results = keyed_rates(trace, keys, None, include_all=True)
+    cells = {(r["label"], r["policy"]): r for r in results}
+    assert cells[0, "base"]["error_rate_by_row"] == 0.75
+    assert cells[0, "live"]["error_rate_by_row"] == 0.25
+    for arm in ("base", "live"):
+        assert cells[0, arm]["mean_error_rate_by_key"] == 0.5
+        assert cells[0, arm]["keys"] == 2
+        assert cells[1, arm]["mean_error_rate_by_key"] is None
+
+
+def test_reconciliation_checks_every_policy_for_the_requested_seed(tmp_path):
+    table = tmp_path / "RECONCILIATION.csv"
+    payload = b"dataset,seed,policy,status\nton,43,base,MATCH\nton,43,fixed,MATCH\nton,43,live,MATCH\n"
+    table.write_bytes(payload)
+    manifest = tmp_path / "RECONCILIATION_MANIFEST.json"
+    metadata = {
+        "status": "PASS",
+        "streams": [{"dataset": "ton", "seed": 43}],
+        "table_sha256": hashlib.sha256(payload).hexdigest(),
+    }
+    manifest.write_text(json.dumps(metadata), encoding="utf-8")
+    _, streams, rows = load_reconciliation(tmp_path, (("ton", 43),))
+    assert len(rows) == 3
+    assert trace_directory(streams[0]["dataset"], streams[0]["seed"]) == "ton-seed43"
+    assert trace_directory("ton", 42) == "ton"
+    altered = payload.replace(b"fixed,MATCH", b"fixed,FAIL")
+    table.write_bytes(altered)
+    metadata["table_sha256"] = hashlib.sha256(altered).hexdigest()
+    manifest.write_text(json.dumps(metadata), encoding="utf-8")
+    with pytest.raises(ValueError, match="lacks an agreed case or policy"):
+        load_reconciliation(tmp_path, (("ton", 43),))

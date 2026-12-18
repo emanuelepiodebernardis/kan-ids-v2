@@ -8,8 +8,9 @@ from pathlib import Path
 
 import numpy as np
 from reconcile import (
+    CHECKPOINT,
     DRIFT,
-    IOT,
+    EXTENSION,
     TRACE_FIELDS,
     canonical_keys,
     checked_file,
@@ -18,6 +19,7 @@ from reconcile import (
     pilot,
     read_json,
     ton_run,
+    trace_directory,
 )
 
 CAUSES = (
@@ -207,15 +209,22 @@ def past_membership(keys, ton_data):
     return seen
 
 
-def keyed_rates(trace, indexes, seen):
+def keyed_rates(trace, indexes, seen, *, include_all=False):
     records = []
-    for name, is_seen in (("seen_in_ABC", True), ("new_in_ABC", False)):
-        for label in (0, 1):
-            mask = (
-                (seen[indexes] == is_seen)
-                & (trace["label"] == label)
-                & (trace["block"] >= pilot.WARMUP)
+    evaluated = trace["block"] >= pilot.WARMUP
+    strata = []
+    if include_all:
+        strata.append(("all", evaluated))
+    if seen is not None:
+        strata.extend(
+            (
+                ("seen_in_ABC", evaluated & seen[indexes]),
+                ("new_in_ABC", evaluated & ~seen[indexes]),
             )
+        )
+    for name, stratum in strata:
+        for label in (0, 1):
+            mask = stratum & (trace["label"] == label)
             group_ids, inverse = np.unique(indexes[mask], return_inverse=True)
             sizes = np.bincount(inverse)
             for arm in pilot.ARMS:
@@ -243,7 +252,7 @@ def keyed_rates(trace, indexes, seen):
     return records
 
 
-def verify_historical_groups(rows, statistics):
+def verify_historical_groups(rows, statistics, capture):
     by_group = {}
     for row in rows:
         key = (row["family"], row["error"])
@@ -260,9 +269,10 @@ def verify_historical_groups(rows, statistics):
     expected = [
         row
         for row in diagnosis07.read_csv(names / "ERRORS_BY_GROUP.csv")
-        if row["capture"] == "48-1"
+        if row["capture"] == capture
     ]
-    assert set(by_group) == {(row["group"], row["error"]) for row in expected}
+    if set(by_group) != {(row["group"], row["error"]) for row in expected}:
+        raise ValueError(f"{capture}: historical error groups differ")
     for archived in expected:
         key = (archived["group"], archived["error"])
         actual = by_group[key]
@@ -290,7 +300,7 @@ def verify_historical_groups(rows, statistics):
                 **{name: actual[f"historical_{name}"] for name in diagnosis07.STATES},
                 **{name: actual[f"factor_{field}"] for name, field in lookup.items()},
             },
-            f"48-1 {key}",
+            f"{capture} {key}",
         )
 
 
@@ -477,7 +487,7 @@ def inspect_stream(trace, fit, stream):
                     {
                         "dataset": stream["dataset"],
                         "block": block,
-                        "seed": 42,
+                        "seed": stream["seed"],
                         "family": stream["names"][family],
                         "error": "FN" if label else "FP",
                         "support": int(
@@ -549,29 +559,73 @@ def windows(statistics):
         }
 
 
+def load_reconciliation(directory, expected):
+    manifest_path = directory / "RECONCILIATION_MANIFEST.json"
+    manifest = read_json(manifest_path)
+    identities = [(s["dataset"], s["seed"]) for s in manifest["streams"]]
+    if manifest["status"] != "PASS" or tuple(identities) != expected:
+        raise ValueError(
+            "the diagnostic requires a passing reconciliation of the agreed cases"
+        )
+    table_path = directory / "RECONCILIATION.csv"
+    if ton_run.file_sha256(table_path) != manifest["table_sha256"]:
+        raise ValueError("archived reconciliation table hash differs")
+    rows = diagnosis07.read_csv(table_path)
+    cells = [(r["dataset"], int(r["seed"]), r["policy"]) for r in rows]
+    required = [
+        (dataset, seed, arm) for dataset, seed in expected for arm in pilot.ARMS
+    ]
+    if cells != required or any(row["status"] != "MATCH" for row in rows):
+        raise ValueError("the reconciliation table lacks an agreed case or policy")
+    return manifest_path, manifest["streams"], rows
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for flag in ("reconciliation", "ton-data", "out"):
         parser.add_argument(f"--{flag}", type=Path, required=True)
+    parser.add_argument(
+        "--checkpoint",
+        type=Path,
+        help="reuse the two approved checkpoint traces alongside the extension",
+    )
     args = parser.parse_args()
-    manifest_path = args.reconciliation / "RECONCILIATION_MANIFEST.json"
-    manifest = read_json(manifest_path)
-    if manifest["status"] != "PASS" or [s["dataset"] for s in manifest["streams"]] != [
-        "ton",
-        IOT,
-    ]:
-        raise ValueError(
-            "the diagnostic requires a passing reconciliation of the agreed two streams"
+    extension = args.checkpoint is not None
+    manifest_path, streams, reconciliation = load_reconciliation(
+        args.reconciliation, EXTENSION if extension else CHECKPOINT
+    )
+    tasks = [(args.reconciliation, stream) for stream in streams]
+    original_manifest = {}
+    if extension:
+        original, checkpoint, reference = load_reconciliation(
+            args.checkpoint, CHECKPOINT
         )
-    if (
-        ton_run.file_sha256(args.reconciliation / "RECONCILIATION.csv")
-        != manifest["table_sha256"]
-    ):
-        raise ValueError("archived reconciliation table hash differs")
-    causes, families, conflicts, global_conflicts, strata = [], [], [], [], []
-    for stream in manifest["streams"]:
-        directory = args.reconciliation / stream["dataset"]
-        if stream["seed"] != 42 or set(stream["local_trace"]) != {
+        tasks = [(args.checkpoint, stream) for stream in checkpoint] + tasks
+        reconciliation = reference + reconciliation
+        original_manifest["checkpoint_reconciliation_manifest_sha256"] = (
+            ton_run.file_sha256(original)
+        )
+    tasks.sort(
+        key=lambda task: (
+            task[1]["dataset"] != "ton",
+            task[1]["dataset"],
+            task[1]["seed"],
+        )
+    )
+
+    causes, families, conflicts, global_conflicts, strata, all_windows = (
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+    )
+    ton_keys, seen = None, None
+    for folder, stream in tasks:
+        dataset, seed = stream["dataset"], stream["seed"]
+        directory = folder / trace_directory(dataset, seed)
+        if set(stream["local_trace"]) != {
             "TRACE.npy",
             "FIT_START.npz",
         }:
@@ -582,38 +636,63 @@ def main():
         with np.load(directory / "FIT_START.npz", allow_pickle=False) as fit:
             result = inspect_stream(trace, fit, stream)
         error_rows, family_rows, conflict_rows, keys, indexes, global_row = result
-        if stream["dataset"] == IOT:
-            verify_historical_groups(error_rows, family_rows)
+        if dataset == "ton":
+            if ton_keys is None:
+                ton_keys, seen = keys, past_membership(keys, args.ton_data)
+            elif not np.array_equal(keys, ton_keys):
+                raise ValueError(
+                    "TON key universe differs across input-identical seeds"
+                )
+            window_rows = list(windows(family_rows))
+            rates = keyed_rates(trace, indexes, seen, include_all=extension)
         else:
-            seen = past_membership(keys, args.ton_data)
-            strata = keyed_rates(trace, indexes, seen)
+            verify_historical_groups(
+                error_rows, family_rows, dataset.removeprefix("iot23-")
+            )
+            window_rows = []
+            rates = (
+                keyed_rates(trace, indexes, None, include_all=True) if extension else []
+            )
+        if extension:
+            for rows in (family_rows, conflict_rows, [global_row], window_rows, rates):
+                for row in rows:
+                    row.update(dataset=dataset, seed=seed)
         causes.extend(error_rows)
         families.extend(family_rows)
         conflicts.extend(conflict_rows)
         global_conflicts.append(global_row)
-        print(f"PASS diagnostic {stream['dataset']}", flush=True)
+        strata.extend(rates)
+        all_windows.extend(window_rows)
+        print(f"PASS diagnostic {dataset}/seed{seed}", flush=True)
 
     base_errors = {
-        (row["dataset"], row["policy"]): (int(row["fn"]), int(row["fp"]))
-        for row in diagnosis07.read_csv(args.reconciliation / "RECONCILIATION.csv")
+        (row["dataset"], int(row["seed"]), row["policy"]): (
+            int(row["fn"]),
+            int(row["fp"]),
+        )
+        for row in reconciliation
     }
-    for stream in manifest["streams"]:
-        name = stream["dataset"]
+    for _, stream in tasks:
+        name, seed = stream["dataset"], stream["seed"]
         count = Counter()
         for row in causes:
-            if row["dataset"] == name:
+            if (row["dataset"], row["seed"]) == (name, seed):
                 count[row["error"]] += row["errors"]
-        if (count["FN"], count["FP"]) != base_errors[name, "base"]:
-            raise ValueError(f"{name}: diagnosis does not cover the original FN and FP")
+        if (count["FN"], count["FP"]) != base_errors[name, seed, "base"]:
+            raise ValueError(
+                f"{name}/seed{seed}: diagnosis does not cover the original FN and FP"
+            )
     args.out.mkdir(parents=True)
     products = (
         ("OSTACOLI_PER_BLOCCO.csv", causes),
         ("METRICHE_PER_FAMIGLIA.csv", families),
         ("CONFLITTI_PER_BLOCCO.csv", conflicts),
         ("CONFLITTI_GLOBALI.csv", global_conflicts),
-        ("TON_FINESTRE.csv", list(windows(families))),
-        ("TON_STRATI_CHIAVI.csv", strata),
+        ("TON_FINESTRE.csv", all_windows),
+        ("TASSI_PER_CHIAVE.csv" if extension else "TON_STRATI_CHIAVI.csv", strata),
     )
+    if extension:
+        products = (("RICONCILIAZIONE_COMPLETA.csv", reconciliation), *products)
     for filename, rows in products:
         ton_run.csv_write(args.out / filename, tuple(rows[0]), rows)
     ton_run.json_write(
@@ -623,6 +702,7 @@ def main():
             "execution_commit": git("rev-parse", "HEAD"),
             "script_sha256": ton_run.file_sha256(Path(__file__)),
             "reconciliation_manifest_sha256": ton_run.file_sha256(manifest_path),
+            **original_manifest,
             "files": {
                 name: {
                     "bytes": (args.out / name).stat().st_size,
