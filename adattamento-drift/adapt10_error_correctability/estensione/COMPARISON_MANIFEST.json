@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "execution_commit": "192c2465006b4818201da715ad5383422252510c",
+  "script_sha256": "0565a8e5518149692389423053020c141bcc1a74db553ecd16bccbb22d11a2a5",
+  "diagnostic_manifest_sha256": "7534180b6b5a94129fc6b7970d972719e9f025259c647f19686d4cbcba97602f",
+  "files": {
+    "CONFRONTO_PER_FLUSSO.csv": {
+      "bytes": 3217,
+      "sha256": "c957283887ce7382058c4e79d86ed5e3a482ba775eac785a4646c17c34ec698b"
+    },
+    "CONFRONTO_PER_CHIAVE.csv": {
+      "bytes": 5604,
+      "sha256": "ed7d6d9a9f227b45cd9c2a78c3a851e73af3560b526347733e27349f3f9183e9"
+    }
+  }
+}

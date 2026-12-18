@@ -1,0 +1,8 @@
+dataset,rows,conflicting_keys,global_empirical_min_errors,within_block_empirical_min_errors,seed
+ton,3349973,464,48104,26975,42
+ton,3349973,464,48104,26975,43
+ton,3349973,464,48104,26975,44
+ton,3349973,464,48104,26975,45
+ton,3349973,464,48104,26975,46
+iot23-35-1,2206069,48,51,17,42
+iot23-48-1,1157735,0,0,0,42

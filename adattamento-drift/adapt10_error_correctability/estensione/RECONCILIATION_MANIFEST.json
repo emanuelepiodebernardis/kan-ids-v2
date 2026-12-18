@@ -1,0 +1,255 @@
+{
+  "status": "PASS",
+  "execution_commit": "5579467cf1afa524fdf55b8e543a82779d1ed89c",
+  "script_sha256": "59760dff97f5e5e91e485579b9d41be65f819b984eb3ca2cbfb7a6b3ac109ecb",
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.7",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "scikit_learn": "1.7.2"
+  },
+  "streams": [
+    {
+      "dataset": "ton",
+      "seed": 43,
+      "names": [
+        "normal",
+        "password",
+        "xss",
+        "ransomware",
+        "backdoor",
+        "mitm"
+      ],
+      "threshold": 6.34238759489234,
+      "blocks": 355,
+      "evaluated_blocks": 335,
+      "rows": 3549973,
+      "requested_sequence_sha256": "08479f4089cab9a2be902639df89d0f3407605e6c8361b5b79e10b72c6af2121",
+      "provenance": {
+        "report_sha256": "c2f28a999f2cecbde68634772c2a17c665450ccc498880c46a1b4a73f5b2c961",
+        "model_sha256": "3d9489a66039946786dfcd439a76307cf19cd380b58763568ebef8c21fba28da",
+        "model_metadata_sha256": "b14ad6be870e533bc57a587a3bc3fd01b6fe68f1f9b729a9ae0d605293940611",
+        "frozen_weights_sha256": "1d52ff3ca2349df7a6b5288b5713b518cca7c0eff36ccc654261f2504d168ea9",
+        "threshold_b": 6.34238759489234,
+        "ordered_arrays_sha256": {
+          "X": "fcec9482a3b74da8b868c1bbd3dd25af87c732886a6b672d085be8606a471704",
+          "y": "4285aeac4896392065e19d9a623ac748dc4a91d17c72471da1c6243c4768e5c2",
+          "row_id": "a5a3ad920c60c5fe9d3babe71301d25baa3a825f0b6a6b0026346cbb71097af5"
+        },
+        "archive_sha256": "91c2cf5c3fae62b1b6009714ed4a33560e5077e8cad647d87ad1c1cb9fb30eef",
+        "run_manifest_sha256": "ef9cdaa55565e9ea62d8e8748ec649649a2cadb78a63ffb5e9e10973396596da",
+        "reference_manifest_sha256": "2e03883df323957519ba1d2207fa6c0ad22114bee5462351007c71ff6b57a0da",
+        "registered_D_arrays": {
+          "X": "e79a06ba049b9a31317ce9704e57eb8b38849238bdba4b1a29fe17901e5333f1",
+          "y": "d8c5ca13dc1b1407c7923a12d84f80e9adba135e11fa62c721fd65b271b95a6b",
+          "tipo": "a8396b7c95d716d87de7872916800b9d2aa536c4f2ebd1f16c0e991183e55500",
+          "row_id": "7367b1531be0f4c7b3c3204c507d683169cb31e95eabc2dd75e265cb2cba771a",
+          "frt": "95b17d5d2594c1d3c1c82e3415507bfb470dbec8a5bfbbe2ab26abc0f17cfdb7",
+          "t_start": "144baf7798e58f75cc0a22682f2157cdf42bd6667fff07032d7f405a6e190cea",
+          "t_end": "95b17d5d2594c1d3c1c82e3415507bfb470dbec8a5bfbbe2ab26abc0f17cfdb7",
+          "tipi": "3ac3710e45838001647d1a17943cd627af2c0df42d5d064827bd383318bbdc1b"
+        }
+      },
+      "local_trace": {
+        "TRACE.npy": {
+          "bytes": 202348781,
+          "sha256": "1c26f67081870cf5fbd66eb1b98806f1ea4a5009048769226572e9b63bdf022a"
+        },
+        "FIT_START.npz": {
+          "bytes": 70669,
+          "sha256": "ea03fbbc3ff09ebe4d2d9c10df8302723175b3520596a1669cbea5e342753aea"
+        }
+      }
+    },
+    {
+      "dataset": "ton",
+      "seed": 44,
+      "names": [
+        "normal",
+        "password",
+        "xss",
+        "ransomware",
+        "backdoor",
+        "mitm"
+      ],
+      "threshold": 6.794776284908941,
+      "blocks": 355,
+      "evaluated_blocks": 335,
+      "rows": 3549973,
+      "requested_sequence_sha256": "f9bb8426ffecad3b753993b2473650d62d6d52cc8ed4881d4bbc86d41b6fbb41",
+      "provenance": {
+        "report_sha256": "e0f9c79c34fb5385f3fe9c7785fa1b139732c11a95dce5801ac8683b8c06b103",
+        "model_sha256": "ce5e25cb5a1b3281adcb36599d02230f799728aca1661b8501b0c657d971c33c",
+        "model_metadata_sha256": "7841265f80ad59ee0e9d5ff7db28de360e6e61bfe5ddd9aca6f5423503cefd94",
+        "frozen_weights_sha256": "cd0a9d4fcd7265b32d84a90b917b3b676ee4ac37e15cc2d5bcb4d2ad5c9fc68c",
+        "threshold_b": 6.794776284908941,
+        "ordered_arrays_sha256": {
+          "X": "fcec9482a3b74da8b868c1bbd3dd25af87c732886a6b672d085be8606a471704",
+          "y": "4285aeac4896392065e19d9a623ac748dc4a91d17c72471da1c6243c4768e5c2",
+          "row_id": "a5a3ad920c60c5fe9d3babe71301d25baa3a825f0b6a6b0026346cbb71097af5"
+        },
+        "archive_sha256": "91c2cf5c3fae62b1b6009714ed4a33560e5077e8cad647d87ad1c1cb9fb30eef",
+        "run_manifest_sha256": "ef9cdaa55565e9ea62d8e8748ec649649a2cadb78a63ffb5e9e10973396596da",
+        "reference_manifest_sha256": "2e03883df323957519ba1d2207fa6c0ad22114bee5462351007c71ff6b57a0da",
+        "registered_D_arrays": {
+          "X": "e79a06ba049b9a31317ce9704e57eb8b38849238bdba4b1a29fe17901e5333f1",
+          "y": "d8c5ca13dc1b1407c7923a12d84f80e9adba135e11fa62c721fd65b271b95a6b",
+          "tipo": "a8396b7c95d716d87de7872916800b9d2aa536c4f2ebd1f16c0e991183e55500",
+          "row_id": "7367b1531be0f4c7b3c3204c507d683169cb31e95eabc2dd75e265cb2cba771a",
+          "frt": "95b17d5d2594c1d3c1c82e3415507bfb470dbec8a5bfbbe2ab26abc0f17cfdb7",
+          "t_start": "144baf7798e58f75cc0a22682f2157cdf42bd6667fff07032d7f405a6e190cea",
+          "t_end": "95b17d5d2594c1d3c1c82e3415507bfb470dbec8a5bfbbe2ab26abc0f17cfdb7",
+          "tipi": "3ac3710e45838001647d1a17943cd627af2c0df42d5d064827bd383318bbdc1b"
+        }
+      },
+      "local_trace": {
+        "TRACE.npy": {
+          "bytes": 202348781,
+          "sha256": "861e228789cc130aef245065f03cac136d43ba6b9baf0dbbf148a6032579c857"
+        },
+        "FIT_START.npz": {
+          "bytes": 71038,
+          "sha256": "3f7dd9630702fd69e31465f0749fbccacf939eb47220a1b445320de7125e7efd"
+        }
+      }
+    },
+    {
+      "dataset": "ton",
+      "seed": 45,
+      "names": [
+        "normal",
+        "password",
+        "xss",
+        "ransomware",
+        "backdoor",
+        "mitm"
+      ],
+      "threshold": 6.9306060415400985,
+      "blocks": 355,
+      "evaluated_blocks": 335,
+      "rows": 3549973,
+      "requested_sequence_sha256": "55ece712d35c11cc4f92e625cdbb9dfcdddb7b85a10d545770eb393f4f3c2605",
+      "provenance": {
+        "report_sha256": "5581b71529107fb4c9114eb8d8e30f15b3fa38da0b878bd9429c500edf2a4981",
+        "model_sha256": "3f2fbae3d3b19c9d936e9fdc85949f8ba980e03db1f5a4eb0fe3073f9d155bea",
+        "model_metadata_sha256": "22d05455649a72e9531b02570196b8c6f995caafdda72965af871b0f71d99358",
+        "frozen_weights_sha256": "63e749b04e9589b53a8795445b0871b5a530eab8fa0e9c6c30ac2b801301826d",
+        "threshold_b": 6.9306060415400985,
+        "ordered_arrays_sha256": {
+          "X": "fcec9482a3b74da8b868c1bbd3dd25af87c732886a6b672d085be8606a471704",
+          "y": "4285aeac4896392065e19d9a623ac748dc4a91d17c72471da1c6243c4768e5c2",
+          "row_id": "a5a3ad920c60c5fe9d3babe71301d25baa3a825f0b6a6b0026346cbb71097af5"
+        },
+        "archive_sha256": "91c2cf5c3fae62b1b6009714ed4a33560e5077e8cad647d87ad1c1cb9fb30eef",
+        "run_manifest_sha256": "ef9cdaa55565e9ea62d8e8748ec649649a2cadb78a63ffb5e9e10973396596da",
+        "reference_manifest_sha256": "2e03883df323957519ba1d2207fa6c0ad22114bee5462351007c71ff6b57a0da",
+        "registered_D_arrays": {
+          "X": "e79a06ba049b9a31317ce9704e57eb8b38849238bdba4b1a29fe17901e5333f1",
+          "y": "d8c5ca13dc1b1407c7923a12d84f80e9adba135e11fa62c721fd65b271b95a6b",
+          "tipo": "a8396b7c95d716d87de7872916800b9d2aa536c4f2ebd1f16c0e991183e55500",
+          "row_id": "7367b1531be0f4c7b3c3204c507d683169cb31e95eabc2dd75e265cb2cba771a",
+          "frt": "95b17d5d2594c1d3c1c82e3415507bfb470dbec8a5bfbbe2ab26abc0f17cfdb7",
+          "t_start": "144baf7798e58f75cc0a22682f2157cdf42bd6667fff07032d7f405a6e190cea",
+          "t_end": "95b17d5d2594c1d3c1c82e3415507bfb470dbec8a5bfbbe2ab26abc0f17cfdb7",
+          "tipi": "3ac3710e45838001647d1a17943cd627af2c0df42d5d064827bd383318bbdc1b"
+        }
+      },
+      "local_trace": {
+        "TRACE.npy": {
+          "bytes": 202348781,
+          "sha256": "4c6533f04ca5a2460808f64e003acb8dc9ec57694c4fdb49f569942bc7de133d"
+        },
+        "FIT_START.npz": {
+          "bytes": 70651,
+          "sha256": "3120620fb0f163d9fcbeb2efe734bf80c0bc34654430b81690351a6ef455373a"
+        }
+      }
+    },
+    {
+      "dataset": "ton",
+      "seed": 46,
+      "names": [
+        "normal",
+        "password",
+        "xss",
+        "ransomware",
+        "backdoor",
+        "mitm"
+      ],
+      "threshold": 7.200543353957556,
+      "blocks": 355,
+      "evaluated_blocks": 335,
+      "rows": 3549973,
+      "requested_sequence_sha256": "1392d2ed66b89be20a3b1add4b59af2823843a72c79a2c118dcf297b8abfc0a8",
+      "provenance": {
+        "report_sha256": "fc31e7c5e86daf66823ee56a2914f803836e33ac5253ae1ec2879d5e6b845509",
+        "model_sha256": "6e1ddcc7fb55f28df837e718cb84b888627ee5665e5791781f0c89e67075dfee",
+        "model_metadata_sha256": "d039fe5a01c4a5a294897b086ffd78b869cb6276d8d0cc1f10453e33349f3f38",
+        "frozen_weights_sha256": "a34a123e02d740b043198ac8f58c37b7df5794e3ad55d049d03a77d239f6b90d",
+        "threshold_b": 7.200543353957556,
+        "ordered_arrays_sha256": {
+          "X": "fcec9482a3b74da8b868c1bbd3dd25af87c732886a6b672d085be8606a471704",
+          "y": "4285aeac4896392065e19d9a623ac748dc4a91d17c72471da1c6243c4768e5c2",
+          "row_id": "a5a3ad920c60c5fe9d3babe71301d25baa3a825f0b6a6b0026346cbb71097af5"
+        },
+        "archive_sha256": "91c2cf5c3fae62b1b6009714ed4a33560e5077e8cad647d87ad1c1cb9fb30eef",
+        "run_manifest_sha256": "ef9cdaa55565e9ea62d8e8748ec649649a2cadb78a63ffb5e9e10973396596da",
+        "reference_manifest_sha256": "2e03883df323957519ba1d2207fa6c0ad22114bee5462351007c71ff6b57a0da",
+        "registered_D_arrays": {
+          "X": "e79a06ba049b9a31317ce9704e57eb8b38849238bdba4b1a29fe17901e5333f1",
+          "y": "d8c5ca13dc1b1407c7923a12d84f80e9adba135e11fa62c721fd65b271b95a6b",
+          "tipo": "a8396b7c95d716d87de7872916800b9d2aa536c4f2ebd1f16c0e991183e55500",
+          "row_id": "7367b1531be0f4c7b3c3204c507d683169cb31e95eabc2dd75e265cb2cba771a",
+          "frt": "95b17d5d2594c1d3c1c82e3415507bfb470dbec8a5bfbbe2ab26abc0f17cfdb7",
+          "t_start": "144baf7798e58f75cc0a22682f2157cdf42bd6667fff07032d7f405a6e190cea",
+          "t_end": "95b17d5d2594c1d3c1c82e3415507bfb470dbec8a5bfbbe2ab26abc0f17cfdb7",
+          "tipi": "3ac3710e45838001647d1a17943cd627af2c0df42d5d064827bd383318bbdc1b"
+        }
+      },
+      "local_trace": {
+        "TRACE.npy": {
+          "bytes": 202348781,
+          "sha256": "24c4932eb148ad00eb77fc25c81ebbf9c33bd5b57acffefe2a8baabb395400e8"
+        },
+        "FIT_START.npz": {
+          "bytes": 70716,
+          "sha256": "96e319d7d8257357143ba1ef6808284bfb7043cd037b007c050bfe3f0e0ad647"
+        }
+      }
+    },
+    {
+      "dataset": "iot23-35-1",
+      "seed": 42,
+      "names": [
+        "Malicious:C&C",
+        "Benign:-",
+        "Malicious:C&C-FileDownload",
+        "Malicious:Attack",
+        "Malicious:DDoS"
+      ],
+      "threshold": -1.3848410123362203,
+      "blocks": 241,
+      "evaluated_blocks": 221,
+      "rows": 2406069,
+      "requested_sequence_sha256": "0dd5fea10c382f70d501cf2e3989e7886a91f376cbce237bb6826be6ad519c5b",
+      "provenance": {
+        "log_sha256": "dde3ac95a8dfe9c3308d92c9eb9ac75612e2ad1a34341f15351f525933f2df3a",
+        "model_sha256": "0ff3dc3d5149887fca2c6e92a294bdaaaa92a7d92de77cc01850df04bc385c94",
+        "threshold_b": -1.3848410123362203,
+        "reference_manifest_sha256": "88428e86a779fd947523bb3d42d9dd2151267fed67a2569325a4f4888aa9accd"
+      },
+      "local_trace": {
+        "TRACE.npy": {
+          "bytes": 137146253,
+          "sha256": "85919c360009827bd99218993aa67e9d7daebccc664752583f5d2c09aca607c1"
+        },
+        "FIT_START.npz": {
+          "bytes": 54900,
+          "sha256": "8f7a6718e8f4b404b4e66968b513f119729f614faa717cab9826a64f069b2acb"
+        }
+      }
+    }
+  ],
+  "table_sha256": "5fe75902afca42fc99259e5816846770f604b7bbc81540e3dc40f362dac4184b"
+}

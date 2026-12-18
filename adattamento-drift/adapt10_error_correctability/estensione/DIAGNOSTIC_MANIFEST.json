@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "execution_commit": "192c2465006b4818201da715ad5383422252510c",
+  "script_sha256": "8d70361be4b36dfddd317209af88b6e61c61795d5cefaf3e433c67df33980013",
+  "reconciliation_manifest_sha256": "d62e34796bafa3ea23f018d7ab74fca8a7b859d8b5d82a1aa5b12f11415bb74b",
+  "checkpoint_reconciliation_manifest_sha256": "c07f7a24b221b1197f118606ee3dd415e061c34ded4c7d84cc0dce4aacc3efbe",
+  "files": {
+    "RICONCILIAZIONE_COMPLETA.csv": {
+      "bytes": 1506,
+      "sha256": "6c4bb9dd500d10c9fbbe4c27265f3955645e37b5f2a8577108c5f768b50933b1"
+    },
+    "OSTACOLI_PER_BLOCCO.csv": {
+      "bytes": 330869,
+      "sha256": "6fef03669f71d1f9b81e1aa82430aa74f4f631e249b86b9dd006259ad9ec5edb"
+    },
+    "METRICHE_PER_FAMIGLIA.csv": {
+      "bytes": 341214,
+      "sha256": "1d81dc42623d3c9b72615ca4a4a2ca0efa3ef1fea8d9700bf3b8593e840cdf7b"
+    },
+    "CONFLITTI_PER_BLOCCO.csv": {
+      "bytes": 68716,
+      "sha256": "331921dd3b7c27def03dcca728c02c1e9615eaf34767de9abba4e511e6a439a5"
+    },
+    "CONFLITTI_GLOBALI.csv": {
+      "bytes": 311,
+      "sha256": "b42d48d209b251638fa1cbe2010b510c9072ae6dc5ad30153c32415e2e483501"
+    },
+    "TON_FINESTRE.csv": {
+      "bytes": 4209,
+      "sha256": "c300c61744cbc1e7f0a5eb7da5bd9f685a678404a7b62d8b53fe7536507dc057"
+    },
+    "TASSI_PER_CHIAVE.csv": {
+      "bytes": 8482,
+      "sha256": "aa19e463939c1f38c8e29b13249ed4e850ec2d5e76afc02056aa19370fe4c820"
+    }
+  }
+}
