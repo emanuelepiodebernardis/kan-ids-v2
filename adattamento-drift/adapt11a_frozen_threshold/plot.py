@@ -131,7 +131,7 @@ def draw(results, output):
     actual.xaxis.set_major_formatter(decimal)
     actual.set_xlabel("FPR effettivo (%)", fontsize=9)
     actual.legend(
-        loc="upper left",
+        loc="upper right",
         frameon=False,
         fontsize=8,
         ncols=2,
