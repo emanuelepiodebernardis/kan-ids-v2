@@ -8,6 +8,7 @@ import io
 import itertools
 import json
 import platform
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -309,12 +310,11 @@ def main():
     args = parser.parse_args()
     if args.out.exists():
         raise FileExistsError(args.out)
-    if (
-        historical.git(
-            "show", f"{PROTOCOL_SHA}:adattamento-drift/{HERE.name}/PROTOCOLLO.md"
-        )
-        != (HERE / "PROTOCOLLO.md").read_text(encoding="utf-8").strip()
-    ):
+    registered_protocol = subprocess.check_output(
+        ["git", "show", f"{PROTOCOL_SHA}:adattamento-drift/{HERE.name}/PROTOCOLLO.md"],
+        cwd=DRIFT.parent,
+    )
+    if registered_protocol != (HERE / "PROTOCOLLO.md").read_bytes():
         raise ValueError("protocol differs from the preregistered commit")
     phase = time.perf_counter()
     first = admit_directory(args.checkpoint, "risultati")
