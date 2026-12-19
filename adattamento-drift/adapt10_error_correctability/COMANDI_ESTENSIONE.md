@@ -59,10 +59,12 @@ rimangono nella directory di lavoro locale.
 Per riprodurre le tre figure bastano i CSV e i manifest versionati.
 Usare Python con Matplotlib 3.9.2, la versione usata per generare
 le immagini consegnate. Il comando verifica gli SHA-256 degli
-input, riconcilia gli aggregati con il confronto pubblicato e crea
-una nuova cartella con i tre PNG.
+input, riconcilia i supporti, le confusioni e i conteggi delle
+serie con il confronto pubblicato e crea una nuova cartella
+con i tre PNG.
 
 ```powershell
+$adaptPython = 'C:\percorso\ambiente\Scripts\python.exe'
 $adaptFigureOut = Join-Path ([System.IO.Path]::GetTempPath()) ('adapt10-figure-' + [guid]::NewGuid().ToString('N'))
 & $adaptPython adattamento-drift/adapt10_error_correctability/plot_timeline.py --out $adaptFigureOut
 if ($LASTEXITCODE -ne 0) { throw 'Riproduzione delle figure ADAPT-10 fallita' }

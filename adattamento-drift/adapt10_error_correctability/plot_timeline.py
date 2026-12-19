@@ -6,7 +6,7 @@ import hashlib
 import io
 import json
 import math
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 from matplotlib.backends.backend_agg import FigureCanvasAgg
@@ -21,6 +21,8 @@ CASES = (
     ("iot23-48-1", 42),
 )
 WARMUP = 20
+ARMS = ("base", "fixed", "live")
+OUTCOMES = (("FN", "attacks", "tp"), ("FP", "benign", "tn"))
 COUNTS = (
     "errors",
     "factor_opportunity",
@@ -87,6 +89,11 @@ def load_timelines(delivery, checkpoint):
     ends = {case_id(row): int(row["blocks"]) for row in streams}
     if len(streams) != len(CASES) or ends.keys() != set(CASES):
         raise ValueError("Unexpected capture or seed coverage")
+    if any(
+        not 0 < int(row["evaluated_blocks"]) == ends[case_id(row)] - WARMUP
+        for row in streams
+    ):
+        raise ValueError("Evaluated-block totals differ from the source manifests")
 
     obstacles = {}
     for row in verified_rows(delivery, diagnostic, "OSTACOLI_PER_BLOCCO.csv"):
@@ -97,6 +104,7 @@ def load_timelines(delivery, checkpoint):
 
     families = defaultdict(dict)
     blocks = defaultdict(set)
+    observed = defaultdict(Counter)
     seen = set()
     for row in verified_rows(delivery, diagnostic, "METRICHE_PER_FAMIGLIA.csv"):
         case, block, family = case_id(row), int(row["block"]), row["family"]
@@ -110,20 +118,44 @@ def load_timelines(delivery, checkpoint):
         if stage == "warmup":
             continue
         blocks[case].add(block)
-        for error, support_column in (("FN", "attacks"), ("FP", "benign")):
+        rows = int(row["rows"])
+        if rows <= 0 or int(row["attacks"]) + int(row["benign"]) != rows:
+            raise ValueError(f"Invalid family support: {cell}")
+        observed[case]["rows"] += rows
+        for error, support_column, correct in OUTCOMES:
             support = int(row[support_column])
-            errors = int(row[f"base_{error.lower()}"])
+            kind = error.lower()
+            policy_errors = {arm: int(row[f"{arm}_{kind}"]) for arm in ARMS}
+            if any(
+                not 0 <= count <= support
+                or count + int(row[f"{arm}_{correct}"]) != support
+                for arm, count in policy_errors.items()
+            ):
+                raise ValueError(f"Invalid family confusion: {cell} {error}")
+            observed[case].update(
+                {
+                    support_column: support,
+                    **{f"{arm}_{kind}": count for arm, count in policy_errors.items()},
+                }
+            )
+            errors = policy_errors["base"]
             key = (*cell, error)
             saved = obstacles.pop(key, None)
-            if not 0 <= errors <= support or bool(errors) != (saved is not None):
+            if bool(errors) != (saved is not None):
                 raise ValueError(f"Error coverage differs: {key}")
             counts = (0,) * len(COUNTS)
             if saved is not None:
                 n, base, opportunity, fixed, live = saved
-                if (n, base) != (support, errors) or not (
-                    0 <= opportunity <= errors
-                    and 0 <= fixed <= errors
-                    and 0 <= live <= errors
+                feasible_corrections = all(
+                    max(0, errors - policy_errors[arm])
+                    <= corrections
+                    <= min(errors, support - policy_errors[arm])
+                    for arm, corrections in (("fixed", fixed), ("live", live))
+                )
+                if (
+                    (n, base) != (support, errors)
+                    or not 0 <= opportunity <= errors
+                    or not feasible_corrections
                 ):
                     raise ValueError(f"Invalid paired counts: {key}")
                 counts = base, opportunity, fixed, live
@@ -147,7 +179,12 @@ def load_timelines(delivery, checkpoint):
     if len(flow) != len(CASES) or {case_id(row) for row in flow} != set(CASES):
         raise ValueError("Unexpected case coverage in the published comparison")
     for row in flow:
-        for error in ("FN", "FP"):
+        case = case_id(row)
+        if any(value != int(row[field]) for field, value in observed[case].items()):
+            raise ValueError(
+                f"Family support or confusion differs from published totals: {case}"
+            )
+        for error, _, _ in OUTCOMES:
             kind = error.lower()
             expected = tuple(
                 int(row[field])
@@ -156,12 +193,10 @@ def load_timelines(delivery, checkpoint):
                     *(f"{kind}_{name}" for name in COUNTS[1:]),
                 )
             )
-            actual = total_counts(
-                list(by_block.get((case_id(row), error), {}).values())
-            )
+            actual = total_counts(list(by_block.get((case, error), {}).values()))
             if actual != expected:
                 raise ValueError(
-                    f"Timeline differs from the published totals: {case_id(row)} {error}"
+                    f"Timeline differs from the published totals: {case} {error}"
                 )
     return ends, by_block, families
 
@@ -304,26 +339,29 @@ def render(ends, by_block, families, out):
         sorted(name for now, error, name in families if now == case and error == "FN")
         for case in iot
     ]
+    group_heights = [(len(names) + 1) // 2 for names in groups]
     fig, axes = layout(
-        max(map(len, groups)),
+        sum(group_heights),
         2,
         13,
-        8,
+        6,
         "ADAPT-10 · Falsi negativi per famiglia su IoT-23",
         "Seed 42. Nessuna correzione osservata. Gli spazi vuoti indicano assenza della famiglia.",
     )
-    for col, (case, names) in enumerate(zip(iot, groups, strict=True)):
+    first_row = 0
+    for case, names, height in zip(iot, groups, group_heights, strict=True):
         per_family = [families[case, "FN", name] for name in names]
         limit = max(map(peak, per_family))
-        for row, ax in enumerate(axes[:, col]):
-            if row >= len(names):
+        for index, ax in enumerate(axes[first_row : first_row + height].flat):
+            if index >= len(names):
                 ax.set_axis_off()
                 continue
-            draw_panel(ax, ends[case], per_family[row], limit)
-            label = names[row].removeprefix("Malicious:")
+            draw_panel(ax, ends[case], per_family[index], limit)
+            label = names[index].removeprefix("Malicious:")
             ax.set_title(
                 f"{case[0].removeprefix('iot23-')} · {label}", loc="left", fontsize=9
             )
+        first_row += height
     save(fig, out / "FN_PER_FAMIGLIA_IOT23.png")
 
 

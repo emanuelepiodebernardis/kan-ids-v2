@@ -83,15 +83,24 @@ le correzioni non sottraggono gli eventuali nuovi errori.
   mostra tutte le famiglie d’attacco con supporto nel segmento
   valutato, affiancando i cinque seed sulla stessa scala per famiglia.
 - [Falsi negativi per famiglia su IoT-23](figure/FN_PER_FAMIGLIA_IOT23.png)
-  affianca la 35-1 e la 48-1 al seed 42. Su entrambe, le correzioni
-  osservate restano a zero.
+  raggruppa i pannelli per cattura, 35-1 e 48-1 al seed 42. Su
+  entrambe, le correzioni osservate restano a zero.
 
 Le ordinate usano una scala simlogaritmica con tratto lineare
 attorno allo zero. I pannelli IoT-23 possono avere scale diverse
 fra catture e classi. Uno spazio vuoto indica che il blocco non
-contiene esempi della classe o famiglia rappresentata. Il punto
-sullo zero indica un conteggio nullo con supporto presente.
+contiene esempi della classe o famiglia rappresentata. Una traccia
+sullo zero indica conteggi nulli in presenza di esempi.
 [Comando di riproduzione delle figure](COMANDI_ESTENSIONE.md#figure-temporali)
+
+Nel seed 42 di TON, i blocchi 56–270 dell’XSS contano 468.919 FN con
+opportunità temporale e 913 FN corretti da Live. Sono due conteggi
+distinti che mostrano quanto il supporto storico possa superare
+le correzioni osservate in una famiglia. Sulla 35-1 le opportunità
+si concentrano nei blocchi DDoS 164–183. Sulla 48-1 si distribuiscono
+su sei blocchi della famiglia C&C-HeartBeat-Attack, dal 37 al 132.
+Queste letture temporali sono descrittive.
+[Diagnosi per blocco e famiglia](estensione/OSTACOLI_PER_BLOCCO.csv)
 
 ## Valutazione a peso uniforme per chiave
 
