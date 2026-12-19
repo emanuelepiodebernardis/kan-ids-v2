@@ -67,6 +67,32 @@ temporale. Le correzioni si contano sulle predizioni appaiate
 effettive.
 [Supporti per famiglia](estensione/METRICHE_PER_FAMIGLIA.csv)
 
+## Andamento temporale
+
+Le figure mostrano i conteggi dal blocco 20 incluso, per ciascuno
+dei sette casi. Le curve contano gli errori di Frozen/B, quelli
+con opportunità temporale e quelli effettivamente corretti da
+Fixed o Live rispetto a Frozen/B. Opportunità e correzioni sono
+conteggi separati sugli stessi errori. Possono sovrapporsi e
+le correzioni non sottraggono gli eventuali nuovi errori.
+
+- [Errori e correzioni per blocco](figure/ERRORI_PER_BLOCCO.png) mostra
+  separatamente gli attacchi mancati e i falsi allarmi. La vista
+  dei falsi allarmi usa i flussi benigni.
+- [Falsi negativi per famiglia su TON](figure/FN_PER_FAMIGLIA_TON.png)
+  mostra tutte le famiglie d’attacco con supporto nel segmento
+  valutato, affiancando i cinque seed sulla stessa scala per famiglia.
+- [Falsi negativi per famiglia su IoT-23](figure/FN_PER_FAMIGLIA_IOT23.png)
+  affianca la 35-1 e la 48-1 al seed 42. Su entrambe, le correzioni
+  osservate restano a zero.
+
+Le ordinate usano una scala simlogaritmica con tratto lineare
+attorno allo zero. I pannelli IoT-23 possono avere scale diverse
+fra catture e classi. Uno spazio vuoto indica che il blocco non
+contiene esempi della classe o famiglia rappresentata. Il punto
+sullo zero indica un conteggio nullo con supporto presente.
+[Comando di riproduzione delle figure](COMANDI_ESTENSIONE.md#figure-temporali)
+
 ## Valutazione a peso uniforme per chiave
 
 Ogni chiave pesa allo stesso modo entro ciascuna classe. I valori
@@ -88,8 +114,9 @@ attacchi e 83.832 fra i flussi benigni per seed. Sulla 35-1 sono
 1.009.123 e 39.875, rispettivamente. Sulla 48-1 sono 32.011 e 242.
 Una chiave presente in entrambe le classi entra in entrambe le
 medie con il tasso calcolato nella classe corrispondente.
-Con questo peso, su TON il tasso FN di Live cala leggermente e il tasso FP aumenta
-leggermente in tutti i seed rispetto a entrambi i controlli.
+Con questo peso, su TON il tasso FN di Live cala leggermente e il
+tasso FP aumenta leggermente in tutti i seed rispetto a entrambi
+i controlli.
 La riduzione dei falsi allarmi per flusso è quindi sensibile
 alla frequenza delle chiavi. Le tabelle riportano anche gli
 strati TON visto e nuovo in A/B/C. [Confronto per chiave](estensione/CONFRONTO_PER_CHIAVE.csv)
@@ -103,3 +130,31 @@ entrambe al seed 42. Le finestre TON rimangono descrittive ed
 esplorative. [Finestre TON](estensione/TON_FINESTRE.csv) ·
 [Conflitti globali](estensione/CONFLITTI_GLOBALI.csv) ·
 [Comandi e manifest](COMANDI_ESTENSIONE.md)
+
+## Interpretazione e ipotesi per il prossimo esperimento
+
+Su TON, vedo nella selezione delle richieste il primo punto su cui
+intervenire. In tutti i seed il supporto FIT già arrivato è
+insufficiente per circa l’86% degli FN che avevano già abbastanza
+precedenti. Questo localizza una perdita di informazione lungo il
+processo di selezione. Il beneficio di recuperare quegli esempi
+resta da misurare, perché le etichette possono essere discordanti
+o lasciare la memoria prima del nuovo errore. Sulla 48-1 il limite
+arriva prima, dato che soltanto 6 FN su 864 avevano abbastanza
+precedenti della stessa chiave. Sulla 35-1 la quota è più alta,
+49 su 88, ma neppure lì osserviamo correzioni.
+
+Verificherei per prima una sola ipotesi. A budget invariato,
+privilegiare tra le richieste FIT le chiavi già ricorrenti ma
+ancora sotto il requisito di supporto può rendere utilizzabile
+più feedback in tempo e ridurre gli FN. L’ordine delle richieste
+userebbe soltanto la storia disponibile al momento della scelta.
+Confronterei la selezione mirata e quella originale sugli stessi
+blocchi, mantenendo modello, soglia, budget, ritardo e FIT192.
+Cercherei prima un aumento delle chiavi che ricevono in tempo
+supporto FIT sufficiente e concorde, poi più attacchi rilevati
+senza un aumento dei falsi positivi. Riporterei separatamente
+l’esito per flusso e per chiave, dato che su TON i due pesi
+cambiano il segno del confronto sui falsi allarmi. Un aumento
+del supporto senza un miglioramento appaiato indebolirebbe
+l’ipotesi. Il confronto resta una proposta da concordare.

@@ -53,3 +53,19 @@ CSV elencati dai manifest. Le tracce con ID e decisioni per riga
 rimangono nella directory di lavoro locale.
 [Diagnosi](estensione/DIAGNOSTIC_MANIFEST.json) ·
 [Confronto finale](estensione/COMPARISON_MANIFEST.json)
+
+## Figure temporali
+
+Per riprodurre le tre figure bastano i CSV e i manifest versionati.
+Usare Python con Matplotlib 3.9.2, la versione usata per generare
+le immagini consegnate. Il comando verifica gli SHA-256 degli
+input, riconcilia gli aggregati con il confronto pubblicato e crea
+una nuova cartella con i tre PNG.
+
+```powershell
+$adaptFigureOut = Join-Path ([System.IO.Path]::GetTempPath()) ('adapt10-figure-' + [guid]::NewGuid().ToString('N'))
+& $adaptPython adattamento-drift/adapt10_error_correctability/plot_timeline.py --out $adaptFigureOut
+if ($LASTEXITCODE -ne 0) { throw 'Riproduzione delle figure ADAPT-10 fallita' }
+```
+
+[Figure e lettura dei risultati](CONFRONTO_FINALE.md#andamento-temporale)
