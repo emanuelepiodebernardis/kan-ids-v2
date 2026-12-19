@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "protocol_commit": "2b6e213da55943e480a0bc5d3a90783ccff715ab",
+  "execution_commit": "d982ceeef1a12ebe8c5a1f9d7a533f0a0b3a836c",
+  "environment": {
+    "system": "Windows",
+    "python": "3.12.7",
+    "numpy": "1.26.4"
+  },
+  "source_archive_sha256": "91c2cf5c3fae62b1b6009714ed4a33560e5077e8cad647d87ad1c1cb9fb30eef",
+  "checkpoint_manifest_sha256": "c07f7a24b221b1197f118606ee3dd415e061c34ded4c7d84cc0dce4aacc3efbe",
+  "extension_manifest_sha256": "d62e34796bafa3ea23f018d7ab74fca8a7b859d8b5d82a1aa5b12f11415bb74b",
+  "seconds": {
+    "verification": 42.32328830000188,
+    "evaluation": 16.45810590000474
+  },
+  "files": {
+    "CONFRONTI.csv": {
+      "bytes": 34670,
+      "sha256": "c89f0969ec7b3336a219717ba0f8ac3c89f3c3457d0c2eada776cd7e2a173edc"
+    },
+    "RICONCILIAZIONE.csv": {
+      "bytes": 1636,
+      "sha256": "2f0b0870973f492971e37c4991fe72a401a3995aa396ce1435ea09deff8bc9f9"
+    },
+    "ROC_BASSO_FPR.csv.gz": {
+      "bytes": 239572,
+      "sha256": "738806fb6130c9f92e2fc40bb43f6cbd79b26b56e44d1c49c3b9a4b534c00182"
+    },
+    "SOGLIA_PER_BLOCCO.csv": {
+      "bytes": 169171,
+      "sha256": "1c1125707a1d503611f44d634e482cc439d1bb17aae6472e8d23a0e7434088f8"
+    }
+  }
+}

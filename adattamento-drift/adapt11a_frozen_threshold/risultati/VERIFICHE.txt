@@ -1,0 +1,23 @@
+ADAPT-11A — Verifiche della consegna
+
+Protocollo preregistrato: 2b6e213da55943e480a0bc5d3a90783ccff715ab
+Esecuzione: d982ceeef1a12ebe8c5a1f9d7a533f0a0b3a836c
+Ambiente: Windows, Python 3.12.7, NumPy 1.26.4, Matplotlib 3.9.2
+
+Comando: python -m pytest -q adattamento-drift/adapt11a_frozen_threshold adattamento-drift/adapt10_error_correctability
+Esito: 21 passed in 8.53s
+
+Riconciliazione: cinque seed, 355 blocchi per seed, 335 valutati.
+Ricalcolo indipendente: 200 righe comparative, 1.775 stati causali,
+100 ottimi ROC verificati con un calcolo indipendente sui normali ordinati.
+Tempi della prima corsa: 42,323 s di verifica; 16,458 s di valutazione.
+
+Riproduzione in una directory nuova, con SHA-256 identico:
+- CONFRONTI.csv
+- RICONCILIAZIONE.csv
+- SOGLIA_PER_BLOCCO.csv
+- ROC_BASSO_FPR.csv.gz
+- ROC_OPERATIVA.png (f73a7a42d219bee494a77b3ef9aa688b56b7df46bf50c2987ab51defd8ef26a3)
+
+Ruff, diff della consegna, sintassi PowerShell e link locali: PASS. Nel diff cumulativo resta solo la riga vuota finale del protocollo, conservato byte per byte.
+Controllo visivo della figura a risoluzione piena: PASS.

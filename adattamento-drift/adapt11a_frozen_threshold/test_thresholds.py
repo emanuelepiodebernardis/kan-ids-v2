@@ -62,3 +62,25 @@ def test_normal_order_statistic_at_the_exact_one_percent_boundary():
     assert states[-1]["threshold"] == 98.0
     assert cap_count(99, CAPS[2]) == 0
     assert cap_count(100, CAPS[2]) == 1
+
+
+def test_missing_class_keeps_operating_counts_and_leaves_roc_indeterminate():
+    from run import comparison_row
+
+    confusion = (3, 0, 1, 0)
+    baseline = dict.fromkeys(("Frozen/B", "Fixed", "Live"), confusion)
+    actual = comparison_row(42, "segment", "Soglia causale", confusion, baseline)
+    assert (actual["tp"], actual["fn"], actual["attacks"], actual["benign"]) == (
+        3,
+        1,
+        4,
+        0,
+    )
+    assert actual["recall"] == 0.75
+    assert actual["fpr"] is None
+    unavailable = comparison_row(
+        42, "segment", "ROC retrospettiva", None, baseline, cap=1
+    )
+    assert unavailable["status"] == "class_absent"
+    assert (unavailable["attacks"], unavailable["benign"]) == (4, 0)
+    assert "tp" not in unavailable
