@@ -21,6 +21,8 @@ $adaptOut = Join-Path ([System.IO.Path]::GetTempPath()) ('adapt11a-' + [guid]::N
 if ($LASTEXITCODE -ne 0) { throw 'Riconciliazione o valutazione ADAPT-11A fallita' }
 & $adaptPython "$adaptRoot/plot.py" --results $adaptOut --out (Join-Path $adaptOut 'ROC_OPERATIVA.png')
 if ($LASTEXITCODE -ne 0) { throw 'Figura ADAPT-11A fallita' }
+& $adaptPython "$adaptRoot/family_recall.py" --checkpoint $adaptCheckpoint --extension $adaptExtension --results $adaptOut --out (Join-Path $adaptOut 'RECALL_PER_FAMIGLIA.csv')
+if ($LASTEXITCODE -ne 0) { throw 'Riepilogo per famiglia ADAPT-11A fallito' }
 ```
 
 Per riprodurre solo la figura usare `--results "$adaptRoot/risultati"` e
@@ -43,6 +45,9 @@ livello di pixel quando ambiente o compressione PNG differiscono.
    conserva i conteggi anche durante il warm-up, escluso dalle tabelle.
 4. **Consegna.** Duecento righe comparative, frontiere ROC, figura e
    interpretazione. Verifiche di riproduzione e leggibilità del grafico.
+   L'appendice per famiglia controlla che TP, FN e supporti si
+   sommino ai corrispondenti valori della tabella, per 125 confronti.
+   Per le famiglie assenti il supporto è zero e il recall resta vuoto.
 5. **Perimetro.** Usati gli score e le richieste storiche. La stima del
    seguito è condizionale e non usa Kyoto o nuovi fit.
 

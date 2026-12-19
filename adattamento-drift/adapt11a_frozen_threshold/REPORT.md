@@ -34,14 +34,26 @@ tre controlli.
 | ROC, tetto 5% | 20,47–21,50 | 2,24–2,40 |
 
 I limiti si verificano sui conteggi interi prima dell'arrotondamento.
+All'1% il massimo consentito sul periodo completo è 3.036 FP. La ROC
+sceglie il massimo TP tra le soglie che rispettano quel vincolo e,
+a parità di TP, il minimo FP. Le soglie esaminate mantengono indivisi
+i gruppi con lo stesso score.
 La soglia causale riduce i falsi allarmi in tutti i seed rispetto a ogni
 controllo, con meno TP. Rispetto a Frozen/B riduce i FP di 23.635–24.374
 e perde 6.748–6.772 TP. Resta sopra l'1% in tutti e cinque i seed.
 Con una sola soglia retrospettiva all'1%, i seed 42 e 43 rilevano
 49.956 e 50.315 attacchi. Nei seed 44–46 i TP sono 557.354–558.089.
-La forte differenza rende poco rappresentativa una sola media.
+La differenza è concentrata nella famiglia backdoor. Dei 508.116
+attacchi di questa famiglia, la soglia retrospettiva all'1% ne rileva
+zero nei seed 42 e 43 e 507.500–507.544 nei seed 44–46.
+Nella stessa analisi i TP XSS sono 2.017–2.738 su 2.108.944.
+Questa scomposizione descrittiva usa la soglia globale già scelta
+per ciascun seed e segmento. Per famiglia si riporta il recall
+con il suo denominatore. FPR e FP si riferiscono ai benigni del
+segmento e sono riportati come contesto comune.
 
 [Tabella comparativa completa](risultati/CONFRONTI.csv) ·
+[Recall per famiglia](risultati/RECALL_PER_FAMIGLIA.csv) ·
 [Figura e confronto operativo](risultati/ROC_OPERATIVA.png) ·
 [Punti esatti della ROC fino al 5%](risultati/ROC_BASSO_FPR.csv.gz)
 
@@ -52,7 +64,9 @@ non si sommano. Le soglie retrospettive sono ricalcolate su ciascun segmento.
 Le predizioni della soglia causale provengono da una sola traiettoria per
 seed e sono ritagliate sugli stessi segmenti. Le scale verticali della figura
 sono specifiche dei pannelli, così rimangono visibili anche i valori prossimi
-allo zero.
+allo zero. La linea tratteggiata indica l'1%. I gradini mostrano il recall
+massimo entro il tetto sull'asse orizzontale. Il CSV riporta anche
+l'FPR effettivo della soglia scelta.
 
 | Blocchi | Attacchi / benigni per seed | ROC al tetto dell'1%, recall % | ROC, FPR effettivo % | Causale, recall % | Causale, FPR effettivo % |
 |---|---:|---:|---:|---:|---:|
@@ -73,7 +87,8 @@ gruppo porterebbe da 175 a 3.516 FP, oltre il tetto anche al 5%.
 Nei blocchi 270–275 la soglia retrospettiva mantiene tutti i TP di
 Frozen/B con 0–2 FP per seed. La regola causale resta alla soglia B
 fino al 275. Il blocco 276 è il primo con supporto CONTROL sufficiente
-ed è anche il primo dal 270 con FPR per blocco ≤1% nei cinque seed.
+ed è anche il primo dal 270 con FPR per blocco ≤1% nei cinque seed,
+sei blocchi dopo l'inizio della transizione.
 Il rientro non è permanente. Dal 270 al 354 rispettano il tetto 75
 blocchi su 85 nei seed 42–45 e 76 su 85 nel seed 46. Nel segmento
 273–354 il limite retrospettivo all'1% conserva solo 8–9 TP per seed.
@@ -91,17 +106,21 @@ servirebbero. Su 335 blocchi valutati per seed, 41–42 sono calibrabili.
 La soglia B rimane per 256 blocchi consecutivi e, dopo la prima
 calibrazione, in 37–38 blocchi si riusa l'ultima soglia disponibile.
 In questa configurazione si osservano uno o due cambi effettivi per
-seed. Il tetto sulla finestra storica non si trasferisce automaticamente
-al traffico successivo.
+seed. Il minimo di 100 normali CONTROL dà la risoluzione di un FP
+all'1%. Il tetto è empirico sulla finestra storica, senza garanzia
+statistica per il blocco successivo.
 
 Nei blocchi 273–354 il recall ottenibile con un unico cut globale
 all'1% è invece quasi nullo, anche usando retrospettivamente le etichette
-del segmento. Questo è un limite della funzione d'ordine e di una sola
-soglia globale in quel tratto. Resta aperto quanto migliorerebbe una
-sequenza di soglie causali. Verificherei per primo se un controllo di
+del segmento. La misura riguarda una sola soglia globale applicata
+agli score archiviati. Resta aperto quanto migliorerebbe una sequenza
+di soglie causali. Verificherei per primo se un controllo di
 calibrazione regge il ritorno dei normali a parità di budget, quindi
 userei quel riferimento prima di confrontare una nuova testa. Questa
-lettura non attribuisce a nuovi pesi un beneficio già dimostrato.
+lettura lascia da misurare il contributo di nuovi pesi. I margini
+sul guadagno della testa e gli intervalli di incertezza della scheda
+restano criteri da fissare per quel confronto. Qui gli intervalli
+riportano la variabilità descrittiva tra seed della stessa cattura.
 
 Con le tracce disponibili, riconciliazione e calcolo hanno richiesto
 circa un minuto sul PC, esclusi grafico e riesame. Per il seguito

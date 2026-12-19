@@ -21,3 +21,17 @@ Riproduzione in una directory nuova, con SHA-256 identico:
 
 Ruff, diff della consegna, sintassi PowerShell e link locali: PASS. Nel diff cumulativo resta solo la riga vuota finale del protocollo, conservato byte per byte.
 Controllo visivo della figura a risoluzione piena: PASS.
+
+## Riesame della consegna
+
+Codice dell'appendice e della figura: c4f81f3aebf56e26df2b88878b94fde02a3e7d3f
+Due generazioni indipendenti nella stessa installazione hanno prodotto hash identici.
+RECALL_PER_FAMIGLIA.csv fc924c5cbaab98e40d7fc36fc72be72b3d9cb04039e7338f4a48de6afc63de4d
+ROC_OPERATIVA.png ea27aaef899c985c82e5e571506da9d9a499aef2ddb8379fd33d0191ebd125ec
+Lo SHA della prima figura è riportato sopra con le verifiche della prima consegna.
+
+625 righe per famiglia e 125 confronti verificati separatamente contro il CSV principale.
+Coincidono supporti d'attacco, TP, FN, FP e denominatori dei FP per segmento.
+Provati anche il caso di famiglia assente, il rifiuto di confusioni discordanti
+e il rifiuto di una famiglia non valida. Suite ADAPT-10 e ADAPT-11A: 22 passed in 8.74s.
+Figura aggiornata verificata a risoluzione piena. Legenda lontana dal tetto dell'1%.
